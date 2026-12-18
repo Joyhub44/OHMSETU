@@ -3,7 +3,7 @@
 ## 1. Supabase
 
 1. Create a project at supabase.com (choose the Mumbai region for Indian users).
-2. Apply `supabase/migrations/20261218000000_init.sql` (CLI `supabase db push` or the SQL editor).
+2. Apply both files in `supabase/migrations/`, in name order (CLI `supabase db push` or the SQL editor).
 3. Authentication → URL configuration: set the Site URL to your production domain and add `https://<your-domain>/login` to the redirect URLs (used by the email confirmation link).
 4. Copy the project URL and the **anon** public key from Project Settings → API. Do not use the service-role key in this app.
 
