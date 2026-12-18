@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OHMSETU · Learn. Simulate. Build.
 
-## Getting Started
+**OHMSETU** (OHM + SETU, "bridge") is an interactive electronics learning, simulation and innovation platform. It takes learners from "what is a resistor?" to building real, working circuits.
 
-First, run the development server:
+*Where curiosity becomes creation. Made in India. Built for the world.*
+
+## What's in the MVP
+
+| Area | Route | What works |
+| --- | --- | --- |
+| Homepage | `/` | 12 sections, including a live solver-driven LED circuit and interactive component discovery |
+| Component Universe | `/components` | 25 detailed profiles (symbol, package and pins, construction, working principle, datasheet-sourced specs with attribution, formulas, applications, mistakes, example circuits), 21 interactive labs, search, category/level filters, saved parts, side-by-side compare |
+| Learn | `/learn` | Beginner path: 7 interactive lessons with experiments and quizzes; three further paths listed as planned |
+| Virtual Lab | `/lab` | Breadboard with resistors, LEDs, diodes, zeners, capacitors, push buttons and NPN transistors; MNA circuit solver; DC supply, multimeter, oscilloscope (RC transients); save locally or to the cloud, export/import JSON, SPICE netlist, share links; 8 example circuits |
+| Play | `/play` | 5 games: Circuit Rescue (solver-based fault finding), Resistance Challenge, Logic Gate Challenge, Color Code Sprint, Symbol Memory Match; difficulty levels, XP, levels, achievements, streaks, daily challenge, personal bests and a Supabase leaderboard |
+| Project Studio | `/projects` | 5 guided projects with BOM and INR price ranges, connections, design maths, steps, code, troubleshooting |
+| AI Mentor | `/mentor` | Claude-powered chat with Explain, Project generator and Debug modes, grounded in OHMSETU component data |
+| Knowledge Hub | `/knowledge` | 7 design calculators, colour-code and preferred-value tables, SI prefixes, safety guide, glossary |
+| Account | `/login`, `/dashboard`, `/settings` | Supabase email auth (or guest mode), progress, notifications, achievements, saved parts and circuits, data export/import, plan info |
+| Search | `/search` | Components, lessons, projects, games and glossary |
+| Community | `/community` | Honest status page: what works today (shared circuits, leaderboards) and what is planned |
+
+See [docs/FEATURES.md](docs/FEATURES.md) for the full checklist, including what is intentionally not built yet.
+
+### Honesty rules built into the product
+
+* Every interactive result carries a badge: **Simulated** (MNA solver), **Calculated** (closed-form formula) or **Illustrative** (animation only).
+* Specs come from named manufacturer datasheets; nothing is invented. Typical values are labelled as typical.
+* AI-generated designs are labelled as unvalidated drafts.
+* Unfinished features are labelled as planned, never faked.
+
+## Tech stack
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Three.js · Supabase (Postgres, Auth, RLS) · Anthropic Claude API · Vitest · Playwright. Designed for Vercel.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: fill in Supabase and Anthropic keys
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app works fully without any keys: progress is kept in the browser (guest mode), the leaderboard shows personal bests, and the AI Mentor explains that it is not configured.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Unit tests (Vitest): solver, breadboard netlists, games, resistor maths, mentor validation, search |
+| `npm run test:e2e` | Browser tests (Playwright, desktop and mobile). Run `npx playwright install chromium` once, or set `CHROME_PATH` to an installed Chrome |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* [Architecture](docs/ARCHITECTURE.md)
+* [Database schema](docs/DATABASE.md)
+* [Deployment (Vercel + Supabase)](docs/DEPLOYMENT.md)
+* [Testing](docs/TESTING.md)
+* [Feature checklist](docs/FEATURES.md)

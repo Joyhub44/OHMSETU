@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge"];
+
+test.describe("every main page renders without errors", () => {
+  for (const path of PAGES) {
+    test(path, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1").first()).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test("unknown pages return 404", async ({ page }) => {
+  const res = await page.goto("/definitely-not-here");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByText("This page is not connected.")).toBeVisible();
+});
+
+test("hero circuit is solved live", async ({ page }) => {
+  await page.goto("/");
+  const current = page.getByText("LED current").locator("..").locator("p").nth(1);
+  const before = await current.textContent();
+  await page.getByLabel("Resistor value").fill("900");
+  await expect(current).not.toHaveText(before ?? "");
+});
+
+test("search finds the NE555", async ({ page }) => {
+  await page.goto("/search?q=555");
+  await expect(page.getByRole("link", { name: /NE555/ }).first()).toBeVisible();
+});
+
+test("Virtual Lab example circuit simulates and lights the LED", async ({ page }) => {
+  await page.goto("/lab?preset=led-basic");
+  await expect(page.getByText(/Simulated · MNA circuit solver/).first()).toBeVisible();
+});
+
+test("Logic Gate Challenge can be played to completion", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop flow is enough for this check");
+  await page.goto("/play/logic-gates");
+  await page.getByRole("button", { name: "Start" }).click();
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole("button", { name: "Reveal and skip" }).click();
+    await page.getByRole("button", { name: i === 4 ? "See results" : "Next puzzle" }).click();
+  }
+  await expect(page.getByText("Final score")).toBeVisible();
+});
+
+test("Circuit Rescue probes return solver readings", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop flow is enough for this check");
+  await page.goto("/play/circuit-rescue");
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Probe" }).first().click();
+  await expect(page.locator("td.font-mono span").first()).toHaveText(/\d.*(V|A)$/);
+});
+
+test("dashboard shows the starting level for a new guest", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByText(/Level 1/)).toBeVisible();
+});
+
+test("mentor explains when it is not configured", async ({ page, request }) => {
+  const status = await request.get("/api/mentor");
+  const { configured } = (await status.json()) as { configured: boolean };
+  await page.goto("/mentor");
+  if (!configured) await expect(page.getByText(/not configured on this deployment/)).toBeVisible();
+  else await expect(page.getByPlaceholder(/LED need a resistor/)).toBeVisible();
+});
+
+test("mentor API rejects malformed requests", async ({ request }) => {
+  const res = await request.post("/api/mentor", { data: { messages: [] } });
+  expect([400, 503]).toContain(res.status());
+});

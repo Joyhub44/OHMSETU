@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * OHMSETU design tokens
+ * Navy = foundation, Cyan = technology/interaction, Teal/Emerald = success & learning.
+ * Saffron/India-green are used sparingly as the tricolour signature only.
+ */
+@theme {
+  --color-navy-950: #050a18;
+  --color-navy-900: #08112a;
+  --color-navy-850: #0b1634;
+  --color-navy-800: #0f1d42;
+  --color-navy-700: #172a5a;
+  --color-navy-600: #213a76;
+  --color-cyan-ohm: #22d3ee;
+  --color-cyan-bright: #5eead4;
+  --color-teal-ohm: #14b8a6;
+  --color-emerald-ohm: #10b981;
+  --color-saffron: #ff9933;
+  --color-india-green: #138808;
+  --color-ink: #e6edf7;
+  --color-muted: #94a3c4;
+  --color-line: #1f2f5c;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 1rem;
+  --shadow-glow: 0 0 0 1px rgb(34 211 238 / 0.25), 0 8px 30px -8px rgb(34 211 238 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-navy-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Subtle circuit-grid backdrop used on hero / lab surfaces */
+.bg-circuit {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(34 211 238 / 0.12) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #5eead4 0%, #22d3ee 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgb(15 29 66 / 0.7), rgb(8 17 42 / 0.7));
+  border-radius: var(--radius-card);
+}
+
+.card-hover {
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card-hover:hover {
+  border-color: rgb(34 211 238 / 0.5);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* Readable long-form content */
+.prose-ohm {
+  line-height: 1.75;
+  color: #d5deee;
+}
+.prose-ohm h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 2rem 0 0.75rem;
+}
+.prose-ohm h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-ohm p {
+  margin: 0.75rem 0;
+}
+.prose-ohm ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.75rem 0;
+}
+.prose-ohm li {
+  margin: 0.25rem 0;
+}
+.prose-ohm strong {
+  color: #fff;
+}
+.prose-ohm code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: rgb(34 211 238 / 0.08);
+  color: #a5f3fc;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+input[type="range"] {
+  accent-color: var(--color-cyan-ohm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan-ohm);
+  outline-offset: 2px;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.current-flow {
+  stroke-dasharray: 4 6;
+  animation: flow 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-flow {
+    animation: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
 }

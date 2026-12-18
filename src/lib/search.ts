@@ -1,0 +1,40 @@
+import { COMPONENTS, searchComponents } from "@/data/components";
+import { ALL_LESSONS } from "@/data/lessons";
+import { PROJECTS } from "@/data/projects";
+import { GLOSSARY } from "@/data/knowledge";
+import { GAMES } from "@/lib/games/catalog";
+
+export interface SearchHit {
+  type: "Component" | "Lesson" | "Project" | "Game" | "Glossary";
+  title: string;
+  description: string;
+  href: string;
+}
+
+const norm = (s: string) => s.toLowerCase().normalize("NFKD");
+
+/** Every query word must appear somewhere in the haystack. */
+function matches(query: string, ...fields: string[]) {
+  const hay = norm(fields.join(" "));
+  return norm(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => hay.includes(w));
+}
+
+export function siteSearch(query: string): SearchHit[] {
+  const q = query.trim().slice(0, 100);
+  if (!q) return [];
+  const hits: SearchHit[] = [];
+  for (const c of searchComponents(q, COMPONENTS)) hits.push({ type: "Component", title: c.name, description: c.tagline, href: `/components/${c.slug}` });
+  for (const l of ALL_LESSONS)
+    if (matches(q, l.title, l.goal, l.keyPoints.join(" "), l.sections.map((s) => s.heading + " " + s.paragraphs.join(" ")).join(" ")))
+      hits.push({ type: "Lesson", title: l.title, description: l.goal, href: `/learn/${l.id}` });
+  for (const p of PROJECTS)
+    if (matches(q, p.title, p.summary, p.category, p.application, p.components.join(" ")))
+      hits.push({ type: "Project", title: p.title, description: p.summary, href: `/projects/${p.slug}` });
+  for (const g of GAMES) if (matches(q, g.title, g.tagline, g.skill, g.description)) hits.push({ type: "Game", title: g.title, description: g.tagline, href: `/play/${g.id}` });
+  for (const t of GLOSSARY)
+    if (matches(q, t.term, t.definition)) hits.push({ type: "Glossary", title: t.term, description: t.definition, href: `/knowledge#${t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });
+  return hits;
+}
