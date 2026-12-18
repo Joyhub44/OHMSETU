@@ -82,7 +82,7 @@ export function GameShell({ gameId, daily }: { gameId: string; daily: boolean })
 
         {phase === "setup" && (
           <div className="card p-6">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">How to play</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-heading">How to play</h2>
             <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-muted">
               {game.howToPlay.map((h) => (
                 <li key={h}>{h}</li>
@@ -120,7 +120,7 @@ export function GameShell({ gameId, daily }: { gameId: string; daily: boolean })
           <div className="card p-6 text-center" role="status">
             <Trophy className="mx-auto h-10 w-10 text-saffron" aria-hidden />
             <p className="mt-3 text-sm uppercase tracking-widest text-muted">Final score</p>
-            <p className="font-[family-name:var(--font-display)] text-5xl font-bold text-white">{result.score}</p>
+            <p className="font-[family-name:var(--font-display)] text-5xl font-bold text-heading">{result.score}</p>
             <p className="mt-2 text-sm text-muted">{result.summary}</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {result.newBest && <Badge tone="emerald">New personal best!</Badge>}

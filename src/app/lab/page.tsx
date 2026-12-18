@@ -15,7 +15,7 @@ export default function LabPage() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-ohm">Module C · Virtual Electronics Lab</p>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-white sm:text-3xl">Breadboard workbench</h1>
+            <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-heading sm:text-3xl">Breadboard workbench</h1>
           </div>
           <details className="max-w-xl text-xs text-muted">
             <summary className="cursor-pointer text-cyan-ohm">How the simulation works</summary>

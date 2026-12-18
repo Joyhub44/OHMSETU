@@ -41,13 +41,13 @@ export function HeroCircuit() {
             <stop offset="100%" stopColor={led.hex} stopOpacity="0" />
           </radialGradient>
         </defs>
-        <path d="M50 40 H140 M200 40 H280 V80 M280 120 V160 H50 V110 M50 90 V40" stroke="#2c4a7a" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M50 40 H140 M200 40 H280 V80 M280 120 V160 H50 V110 M50 90 V40" stroke="var(--color-navy-600)" strokeWidth="4" fill="none" strokeLinecap="round" />
         <path d="M50 40 H140 M200 40 H280 V80 M280 120 V160 H50 V110" stroke="#22d3ee" strokeWidth="2" fill="none" strokeDasharray="6 10" className={i > 1e-4 ? "current-flow" : ""} style={{ animationDuration: `${Math.max(0.3, 3 - i * 100)}s` }} />
         <line x1="34" y1="90" x2="66" y2="90" stroke="#f5d90a" strokeWidth="4" />
         <line x1="40" y1="110" x2="60" y2="110" stroke="#f5d90a" strokeWidth="4" />
-        <text x="20" y="104" textAnchor="end" fill="#e6edf7" fontSize="12">5 V</text>
+        <text x="20" y="104" textAnchor="end" fill="var(--color-ink)" fontSize="12">5 V</text>
         <rect x="140" y="28" width="60" height="24" rx="5" fill="#d9c08f" />
-        <text x="170" y="22" textAnchor="middle" fill="#e6edf7" fontSize="12">{formatSI(R, "Ω")}</text>
+        <text x="170" y="22" textAnchor="middle" fill="var(--color-ink)" fontSize="12">{formatSI(R, "Ω")}</text>
         <circle cx="280" cy="100" r="40" fill="url(#hero-glow)" />
         <polygon points="266,82 294,82 280,108" fill={led.hex} fillOpacity={0.25 + 0.75 * glow} stroke={led.hex} strokeWidth="2" />
         <line x1="266" y1="110" x2="294" y2="110" stroke={led.hex} strokeWidth="3" />

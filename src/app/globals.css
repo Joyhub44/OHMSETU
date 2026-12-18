@@ -5,7 +5,7 @@
  * Navy = foundation, Cyan = technology/interaction, Teal/Emerald = success & learning.
  * Saffron/India-green are used sparingly as the tricolour signature only.
  */
-@theme {
+@theme static {
   --color-navy-950: #050a18;
   --color-navy-900: #08112a;
   --color-navy-850: #0b1634;
@@ -19,6 +19,14 @@
   --color-saffron: #ff9933;
   --color-india-green: #138808;
   --color-ink: #e6edf7;
+  --color-heading: #ffffff;
+  --color-on-accent: #04101f;
+  --color-violet-ohm: #a78bfa;
+  --color-pink-ohm: #f472b6;
+  --color-amber-ohm: #fbbf24;
+  --color-sky-ohm: #60a5fa;
+  --color-lime-ohm: #a3e635;
+  --color-flag-white: #f8fafc;
   --color-muted: #94a3c4;
   --color-line: #1f2f5c;
   --color-warn: #fbbf24;
@@ -34,23 +42,74 @@
 
 html {
   color-scheme: dark;
+  /* Theme-aware extras (not Tailwind colours) */
+  --card-bg: linear-gradient(180deg, rgb(15 29 66 / 0.72), rgb(8 17 42 / 0.72));
+  --card-shadow: 0 1px 0 0 rgb(255 255 255 / 0.03) inset;
+  --grid-dot: rgb(34 211 238 / 0.12);
+  --grad-1: #5eead4;
+  --grad-2: #22d3ee;
+  --grad-3: #a78bfa;
+  --grad-4: #f472b6;
+  --glow-strength: 1;
+}
+
+/*
+ * Light theme: the same brand hues, re-tuned for white surfaces.
+ * The navy scale flips to soft cool whites so every existing utility follows.
+ * Accent text colours are darkened to keep WCAG AA contrast on white.
+ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-navy-950: #f5f8ff;
+  --color-navy-900: #ffffff;
+  --color-navy-850: #f0f5fe;
+  --color-navy-800: #e8eefb;
+  --color-navy-700: #d9e3f6;
+  --color-navy-600: #b9c8e6;
+  --color-cyan-ohm: #0e7f9a;
+  --color-cyan-bright: #0a6a82;
+  --color-teal-ohm: #0f766e;
+  --color-emerald-ohm: #047857;
+  --color-ink: #13203f;
+  --color-heading: #08122b;
+  --color-muted: #4a5a7d;
+  --color-line: #d4ddef;
+  --color-warn: #b45309;
+  --color-danger: #c81e1e;
+  --color-on-accent: #ffffff;
+  --color-violet-ohm: #6d28d9;
+  --color-pink-ohm: #be185d;
+  --color-amber-ohm: #b45309;
+  --color-sky-ohm: #1d4ed8;
+  --color-lime-ohm: #4d7c0f;
+  --color-flag-white: #e2e8f0;
+
+  --card-bg: #ffffff;
+  --card-shadow: 0 1px 2px rgb(15 29 66 / 0.06), 0 8px 24px -12px rgb(15 29 66 / 0.12);
+  --grid-dot: rgb(14 127 154 / 0.14);
+  --grad-1: #0d9488;
+  --grad-2: #0e7f9a;
+  --grad-3: #6d28d9;
+  --grad-4: #be185d;
+  --glow-strength: 0.8;
 }
 
 body {
   background-color: var(--color-navy-950);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Subtle circuit-grid backdrop used on hero / lab surfaces */
 .bg-circuit {
   background-image:
-    radial-gradient(circle at 1px 1px, rgb(34 211 238 / 0.12) 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #5eead4 0%, #22d3ee 50%, #60a5fa 100%);
+  background: linear-gradient(90deg, var(--grad-1) 0%, var(--grad-2) 40%, var(--grad-3) 75%, var(--grad-4) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -58,7 +117,8 @@ body {
 
 .card {
   border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, rgb(15 29 66 / 0.7), rgb(8 17 42 / 0.7));
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   border-radius: var(--radius-card);
 }
 
@@ -74,20 +134,20 @@ body {
 /* Readable long-form content */
 .prose-ohm {
   line-height: 1.75;
-  color: #d5deee;
+  color: var(--color-ink);
 }
 .prose-ohm h2 {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-heading);
   margin: 2rem 0 0.75rem;
 }
 .prose-ohm h3 {
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-heading);
   margin: 1.5rem 0 0.5rem;
 }
 .prose-ohm p {
@@ -102,13 +162,13 @@ body {
   margin: 0.25rem 0;
 }
 .prose-ohm strong {
-  color: #fff;
+  color: var(--color-heading);
 }
 .prose-ohm code {
   font-family: var(--font-mono);
   font-size: 0.9em;
   background: rgb(34 211 238 / 0.08);
-  color: #a5f3fc;
+  color: var(--color-cyan-bright);
   padding: 0.1rem 0.35rem;
   border-radius: 0.3rem;
 }
@@ -122,6 +182,64 @@ input[type="range"] {
   outline-offset: 2px;
 }
 
+/* ---------- Colourful learner-friendly accents ---------- */
+
+/* Soft colour glows behind heroes and page headers */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: calc(0.35 * var(--glow-strength));
+  pointer-events: none;
+}
+
+/* Rainbow-ish top border used on feature tiles and highlighted cards */
+.accent-top {
+  position: relative;
+  overflow: hidden;
+}
+.accent-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent, linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3), var(--grad-4)));
+}
+
+/* Gradient primary call-to-action */
+.btn-gradient {
+  background-image: linear-gradient(100deg, var(--color-cyan-ohm), var(--color-teal-ohm) 55%, var(--color-emerald-ohm));
+  color: var(--color-on-accent);
+  box-shadow: 0 8px 24px -10px var(--color-cyan-ohm);
+}
+.btn-gradient:hover {
+  filter: brightness(1.08);
+}
+
+/* Coloured icon chip: set --chip to any colour */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chip);
+  background: color-mix(in oklab, var(--chip) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--chip) 30%, transparent);
+}
+
+/* Hover tint that follows the card's own accent colour */
+.card-hover[style*="--chip"]:hover {
+  border-color: color-mix(in oklab, var(--chip) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--chip) 25%, transparent), 0 10px 30px -10px color-mix(in oklab, var(--chip) 45%, transparent);
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-slow {
+  animation: float-y 6s ease-in-out infinite;
+}
+
 @keyframes flow {
   to {
     stroke-dashoffset: -20;
@@ -133,8 +251,12 @@ input[type="range"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .current-flow {
+  .current-flow,
+  .float-slow {
     animation: none;
+  }
+  body {
+    transition: none;
   }
   .card-hover:hover {
     transform: none;

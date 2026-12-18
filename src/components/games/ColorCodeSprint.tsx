@@ -59,7 +59,7 @@ export function ColorCodeSprint({ seed, difficulty, onFinish }: GameProps) {
           <Timer className="h-4 w-4" /> {Math.max(0, left)} s
         </span>
         <span className="text-muted">
-          Score <span className="font-mono text-white">{Math.round(score * DIFFICULTY_MULT[difficulty])}</span> · Streak <span className="font-mono text-saffron">{streak}</span>
+          Score <span className="font-mono text-heading">{Math.round(score * DIFFICULTY_MULT[difficulty])}</span> · Streak <span className="font-mono text-saffron">{streak}</span>
         </span>
       </div>
       <div className={`mt-4 rounded-xl border p-4 transition-colors ${flash === "right" ? "border-emerald-ohm bg-emerald-ohm/10" : flash === "wrong" ? "border-danger bg-danger/10" : "border-line bg-navy-950/60"}`}>

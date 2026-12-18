@@ -59,7 +59,7 @@ export function ResistanceChallenge({ seed, difficulty, onFinish }: GameProps) {
         <ModeBadge mode="calculated" />
       </div>
       <p className="mt-4 text-sm text-muted">Target resistance</p>
-      <p className="font-[family-name:var(--font-display)] text-4xl font-bold text-white">{formatOhms(p.target)}</p>
+      <p className="font-[family-name:var(--font-display)] text-4xl font-bold text-heading">{formatOhms(p.target)}</p>
 
       <p className="mt-5 text-sm font-medium text-ink">Your tray (standard E12 parts)</p>
       <div className="mt-2 flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export function ResistanceChallenge({ seed, difficulty, onFinish }: GameProps) {
 
       {result && (
         <div className={`mt-4 rounded-lg border p-3 text-sm ${result.errorPct <= 1 ? "border-emerald-ohm/40 bg-emerald-ohm/10" : "border-warn/40 bg-warn/10"}`} role="status">
-          <p className="font-semibold text-white">
+          <p className="font-semibold text-heading">
             {result.errorPct <= 1 ? "Bullseye!" : `${result.errorPct.toFixed(1)}% off`} · +{Math.round(result.points * DIFFICULTY_MULT[difficulty])}
           </p>
           <p className="mt-1 text-muted">

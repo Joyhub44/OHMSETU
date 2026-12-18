@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function H2({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-white">
+    <h2 className="flex items-center gap-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-ohm/15 font-mono text-sm text-cyan-ohm">{n}</span>
       {children}
     </h2>
@@ -42,10 +42,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Badge tone={p.difficulty === "Beginner" ? "emerald" : "cyan"}>{p.difficulty}</Badge>
             <Badge tone="muted"><Clock className="h-3 w-3" aria-hidden /> {p.duration}</Badge>
           </div>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-white sm:text-5xl">{p.title}</h1>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-heading sm:text-5xl">{p.title}</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted">{p.summary}</p>
           {p.labPreset && (
-            <Link href={`/lab?preset=${p.labPreset}`} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-ohm px-4 py-2.5 text-sm font-semibold text-navy-950 hover:opacity-90">
+            <Link href={`/lab?preset=${p.labPreset}`} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-ohm px-4 py-2.5 text-sm font-semibold text-on-accent hover:opacity-90">
               <FlaskConical className="h-4 w-4" aria-hidden /> Simulate in the Virtual Lab
             </Link>
           )}
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section>
           <H2 n={1}>Overview & real-world application</H2>
           <p className="mt-3 text-muted">{p.application}</p>
-          <h3 className="mt-6 font-semibold text-white">Learning objectives</h3>
+          <h3 className="mt-6 font-semibold text-heading">Learning objectives</h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {p.objectives.map((o) => (
               <li key={o} className="flex gap-2 text-sm text-ink"><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ohm" aria-hidden />{o}</li>
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="mt-4">
               <CodeBlock filename={p.code.filename} code={p.code.source} />
             </div>
-            <h3 className="mt-6 font-semibold text-white">How the code works</h3>
+            <h3 className="mt-6 font-semibold text-heading">How the code works</h3>
             <ul className="mt-2 space-y-2 text-sm text-muted">
               {p.code.explanation.map((e) => (
                 <li key={e} className="flex gap-2"><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ohm" aria-hidden />{e}</li>

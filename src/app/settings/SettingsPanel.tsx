@@ -11,7 +11,7 @@ import { Badge, Button, ButtonLink } from "@/components/ui/primitives";
 function Card({ icon: Icon, title, children }: { icon: typeof User; title: string; children: React.ReactNode }) {
   return (
     <section className="card p-6">
-      <h2 className="flex items-center gap-2 font-semibold text-white">
+      <h2 className="flex items-center gap-2 font-semibold text-heading">
         <Icon className="h-4 w-4 text-cyan-ohm" /> {title}
       </h2>
       <div className="mt-4 text-sm text-muted">{children}</div>

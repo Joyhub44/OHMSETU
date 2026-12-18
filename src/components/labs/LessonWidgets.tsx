@@ -18,9 +18,9 @@ export function OhmsLawWidget() {
         <Slider id="ol-r" label="Resistance" value={r} min={47} max={4700} step={1} onChange={setR} format={(x) => formatSI(x, "Ω")} />
       </div>
       <svg viewBox="0 0 360 160" className="mt-4 w-full" aria-hidden>
-        <rect x="30" y="30" width="300" height="100" rx="10" fill="none" stroke="#1f2f5c" strokeWidth="6" />
+        <rect x="30" y="30" width="300" height="100" rx="10" fill="none" stroke="var(--color-line)" strokeWidth="6" />
         <rect x="16" y="60" width="28" height="40" rx="4" fill="#22d3ee" />
-        <text x="30" y="55" textAnchor="middle" fontSize="11" fill="#e6edf7">{v} V</text>
+        <text x="30" y="55" textAnchor="middle" fontSize="11" fill="var(--color-ink)">{v} V</text>
         <rect x="150" y="18" width="60" height="24" rx="4" fill="#d8c29a" />
         <text x="180" y="35" textAnchor="middle" fontSize="11" fill="#0b1634">{formatSI(r, "Ω")}</text>
         {Array.from({ length: dots }, (_, k) => (

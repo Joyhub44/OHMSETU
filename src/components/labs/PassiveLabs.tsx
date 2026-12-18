@@ -72,9 +72,9 @@ export function ResistorLab() {
           )}
         </div>
         <svg viewBox="0 0 300 90" className="mt-4 w-full" aria-hidden>
-          <rect x="10" y="20" width="280" height="50" rx="25" fill="none" stroke="#1f2f5c" strokeWidth="2" />
+          <rect x="10" y="20" width="280" height="50" rx="25" fill="none" stroke="var(--color-line)" strokeWidth="2" />
           <line x1="30" y1="45" x2="270" y2="45" stroke="#22d3ee" strokeWidth={1 + Math.min(current * 300, 8)} className={current > 0 ? "current-flow" : ""} />
-          <text x="150" y="88" textAnchor="middle" fontSize="10" fill="#94a3c4">
+          <text x="150" y="88" textAnchor="middle" fontSize="10" fill="var(--color-muted)">
             line thickness ∝ current (illustrative)
           </text>
         </svg>
@@ -93,8 +93,8 @@ export function PotentiometerLab() {
     <LabPanel title="Turn the knob" mode="calculated" note="Unloaded divider. A load connected to the wiper lowers the output; use a buffer (op-amp follower) for heavy loads.">
       <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
         <svg viewBox="0 0 160 160" className="mx-auto w-40" aria-hidden>
-          <circle cx="80" cy="80" r="62" fill="#0f1d42" stroke="#22d3ee" strokeOpacity="0.3" strokeWidth="10" strokeDasharray={`${(pos / 100) * 290} 400`} transform="rotate(135 80 80)" />
-          <circle cx="80" cy="80" r="44" fill="#172a5a" />
+          <circle cx="80" cy="80" r="62" fill="var(--color-navy-800)" stroke="#22d3ee" strokeOpacity="0.3" strokeWidth="10" strokeDasharray={`${(pos / 100) * 290} 400`} transform="rotate(135 80 80)" />
+          <circle cx="80" cy="80" r="44" fill="var(--color-navy-700)" />
           <line x1="80" y1="80" x2={80 + 38 * Math.cos(((135 + pos * 2.7) * Math.PI) / 180)} y2={80 + 38 * Math.sin(((135 + pos * 2.7) * Math.PI) / 180)} stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" />
         </svg>
         <div className="space-y-4">

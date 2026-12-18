@@ -71,7 +71,7 @@ export function ComponentBrowser() {
           <button
             disabled={compare.length < 2}
             onClick={() => router.push(`/components/compare?items=${compare.join(",")}`)}
-            className="ml-auto rounded-lg bg-cyan-ohm px-3 py-1.5 text-sm font-semibold text-navy-950 disabled:opacity-40"
+            className="ml-auto rounded-lg bg-cyan-ohm px-3 py-1.5 text-sm font-semibold text-on-accent disabled:opacity-40"
           >
             Compare {compare.length}
           </button>
@@ -110,7 +110,7 @@ export function ComponentBrowser() {
                   </button>
                 </div>
               </div>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold text-white">
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold text-heading">
                 <Link href={`/components/${c.slug}`} className="after:absolute after:inset-0">
                   {c.name}
                 </Link>

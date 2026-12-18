@@ -32,7 +32,7 @@ export function LessonQuiz({ lessonId, title, questions }: { lessonId: string; t
       {questions.map((q, qi) => (
         <fieldset key={q.q} className="card p-5">
           <legend className="sr-only">Question {qi + 1}</legend>
-          <p className="font-semibold text-white">{qi + 1}. {q.q}</p>
+          <p className="font-semibold text-heading">{qi + 1}. {q.q}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {q.options.map((o, oi) => {
               const chosen = answers[qi] === oi;

@@ -63,7 +63,7 @@ export function CircuitRescue({ seed, difficulty, onFinish }: GameProps) {
         </p>
         <ModeBadge mode="simulated" />
       </div>
-      <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-white">{scenario.title}</h2>
+      <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-heading">{scenario.title}</h2>
       <p className="mt-1 text-sm text-muted">{scenario.brief}</p>
       <p className="mt-3 rounded-lg border border-warn/30 bg-warn/10 px-3 py-2 text-sm text-warn">Symptom: {symptom(scenario, res)}</p>
 
@@ -134,7 +134,7 @@ export function CircuitRescue({ seed, difficulty, onFinish }: GameProps) {
         <div className={`mt-4 flex gap-3 rounded-lg border p-3 text-sm ${correct ? "border-emerald-ohm/40 bg-emerald-ohm/10" : "border-danger/40 bg-danger/10"}`} role="status">
           {correct ? <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-ohm" /> : <XCircle className="h-5 w-5 shrink-0 text-danger" />}
           <div>
-            <p className="font-semibold text-white">{correct ? `Correct! +${Math.round(rescuePoints(probed.length) * DIFFICULTY_MULT[difficulty])}` : `Not quite. It was: ${fault.label}`}</p>
+            <p className="font-semibold text-heading">{correct ? `Correct! +${Math.round(rescuePoints(probed.length) * DIFFICULTY_MULT[difficulty])}` : `Not quite. It was: ${fault.label}`}</p>
             <p className="mt-1 text-muted">{fault.explanation}</p>
           </div>
         </div>

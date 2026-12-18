@@ -22,14 +22,14 @@ export default function CommunityPage() {
       <PageHeader eyebrow="Community" title="Build together" description="OHMSETU's community features are being built in stages. Here is exactly what works today and what is planned." />
       <Container className="space-y-10 py-10">
         <section>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-heading">
             <CheckCircle2 className="h-5 w-5 text-emerald-ohm" /> Available now
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {AVAILABLE.map((a) => (
               <div key={a.title} className="card p-5">
                 <a.icon className="h-6 w-6 text-cyan-ohm" />
-                <p className="mt-3 font-semibold text-white">{a.title}</p>
+                <p className="mt-3 font-semibold text-heading">{a.title}</p>
                 <p className="mt-1 text-sm text-muted">{a.desc}</p>
                 <ButtonLink href={a.href} variant="ghost" className="mt-3 px-0">
                   Open
@@ -39,7 +39,7 @@ export default function CommunityPage() {
           </div>
         </section>
         <section>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-heading">
             <Clock className="h-5 w-5 text-warn" /> Planned (not yet available)
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -49,7 +49,7 @@ export default function CommunityPage() {
                   <a.icon className="h-6 w-6 text-muted" />
                   <Badge tone="muted">Planned</Badge>
                 </div>
-                <p className="mt-3 font-semibold text-white">{a.title}</p>
+                <p className="mt-3 font-semibold text-heading">{a.title}</p>
                 <p className="mt-1 text-sm text-muted">{a.desc}</p>
               </div>
             ))}

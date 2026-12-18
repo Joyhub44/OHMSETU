@@ -354,7 +354,7 @@ export function Workbench() {
               key={t.key}
               onClick={() => { setTool(t.key); setPending([]); }}
               aria-pressed={tool === t.key}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${tool === t.key ? "bg-cyan-ohm text-navy-950" : "text-muted hover:bg-navy-800 hover:text-ink"}`}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${tool === t.key ? "bg-cyan-ohm text-on-accent" : "text-muted hover:bg-navy-800 hover:text-ink"}`}
             >
               {t.key === "select" ? <MousePointer2 className="h-3.5 w-3.5" aria-hidden /> : t.key === "wire" ? <Cable className="h-3.5 w-3.5" aria-hidden /> : null}
               {t.label}
@@ -413,7 +413,7 @@ export function Workbench() {
             <button
               onClick={() => setDoc((d) => ({ ...d, supplyOn: !d.supplyOn }))}
               aria-pressed={doc.supplyOn}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold ${doc.supplyOn ? "bg-emerald-ohm text-navy-950" : "bg-navy-700 text-muted"}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold ${doc.supplyOn ? "bg-emerald-ohm text-on-accent" : "bg-navy-700 text-muted"}`}
             >
               {doc.supplyOn ? "OUTPUT ON" : "OUTPUT OFF"}
             </button>
@@ -425,7 +425,7 @@ export function Workbench() {
         <Instrument title="Digital multimeter">
           <div className="mb-2 flex gap-1">
             {(["V", "A"] as const).map((m) => (
-              <button key={m} onClick={() => setMeterMode(m)} aria-pressed={meterMode === m} className={`flex-1 rounded-md py-1 text-xs font-bold ${meterMode === m ? "bg-cyan-ohm text-navy-950" : "bg-navy-800 text-muted"}`}>
+              <button key={m} onClick={() => setMeterMode(m)} aria-pressed={meterMode === m} className={`flex-1 rounded-md py-1 text-xs font-bold ${meterMode === m ? "bg-cyan-ohm text-on-accent" : "bg-navy-800 text-muted"}`}>
                 {m === "V" ? "V DC (probes)" : "A DC (selected part)"}
               </button>
             ))}
@@ -453,7 +453,7 @@ export function Workbench() {
         {hasCaps && (
           <Instrument title="Oscilloscope · transient">
             <div className="flex items-center gap-2">
-              <button onClick={() => setRunning((r) => !r)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold ${running ? "bg-warn text-navy-950" : "bg-emerald-ohm text-navy-950"}`}>
+              <button onClick={() => setRunning((r) => !r)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold ${running ? "bg-warn text-on-accent" : "bg-emerald-ohm text-on-accent"}`}>
                 {running ? <Pause className="h-3.5 w-3.5" aria-hidden /> : <Play className="h-3.5 w-3.5" aria-hidden />} {running ? "Pause" : "Run"}
               </button>
               <button onClick={() => { setRunning(false); setDoc((d) => ({ ...d })); }} className="inline-flex items-center gap-1 rounded-lg bg-navy-800 px-3 py-1.5 text-xs text-muted" aria-label="Reset transient">
@@ -502,7 +502,7 @@ export function Workbench() {
               </label>
             )}
             {selected.type === "switch" && (
-              <button onClick={() => setProp(selected.id, { closed: !selected.props.closed })} className={`w-full rounded-lg py-2 text-sm font-bold ${selected.props.closed ? "bg-emerald-ohm text-navy-950" : "bg-navy-800 text-ink"}`}>
+              <button onClick={() => setProp(selected.id, { closed: !selected.props.closed })} className={`w-full rounded-lg py-2 text-sm font-bold ${selected.props.closed ? "bg-emerald-ohm text-on-accent" : "bg-navy-800 text-ink"}`}>
                 {selected.props.closed ? "Pressed: click to release" : "Released: click to press"}
               </button>
             )}
@@ -541,7 +541,7 @@ export function Workbench() {
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="My circuits">
           <div className="card w-full max-w-lg p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">My circuits</h2>
+              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">My circuits</h2>
               <button onClick={() => setShowLibrary(false)} aria-label="Close"><X className="h-5 w-5 text-muted" /></button>
             </div>
             {library.length === 0 ? (
@@ -554,7 +554,7 @@ export function Workbench() {
                       <span className="block text-ink">{c.name}</span>
                       <span className="text-xs text-muted">{c.cloud ? "Account" : "This browser"} · {new Date(c.updatedAt).toLocaleString()}</span>
                     </span>
-                    <button onClick={() => { setDoc(c.doc); setSavedId(c.cloud ? undefined : c.id); setShowLibrary(false); }} className="rounded-lg bg-cyan-ohm px-2.5 py-1 text-xs font-semibold text-navy-950">Load</button>
+                    <button onClick={() => { setDoc(c.doc); setSavedId(c.cloud ? undefined : c.id); setShowLibrary(false); }} className="rounded-lg bg-cyan-ohm px-2.5 py-1 text-xs font-semibold text-on-accent">Load</button>
                     {!c.cloud && (
                       <button onClick={() => { deleteLocalCircuit(c.id); setLibrary((l) => l.filter((x) => x.id !== c.id)); }} aria-label={`Delete ${c.name}`} className="text-danger"><Trash2 className="h-4 w-4" /></button>
                     )}

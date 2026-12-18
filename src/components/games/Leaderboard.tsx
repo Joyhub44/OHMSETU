@@ -20,7 +20,7 @@ export function Leaderboard({ gameId, refresh = 0 }: { gameId: string; refresh?:
 
   return (
     <div className="card p-5">
-      <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-heading">
         <Medal className="h-4 w-4 text-saffron" aria-hidden /> Leaderboard
       </h3>
       {!supabaseConfigured ? (

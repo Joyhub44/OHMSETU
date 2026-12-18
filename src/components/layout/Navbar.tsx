@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LayoutDashboard, LogIn, Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { useApp } from "@/lib/app-state";
 import { levelFor } from "@/lib/progress/model";
 
@@ -93,10 +94,12 @@ export function Navbar() {
               {(user.user_metadata?.display_name as string | undefined)?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? "U"}
             </Link>
           ) : (
-            <Link href="/login" className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg bg-cyan-ohm px-3 py-1.5 text-sm font-semibold text-navy-950 hover:bg-cyan-bright sm:flex">
+            <Link href="/login" className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg btn-gradient px-3 py-1.5 text-sm font-semibold sm:flex">
               <LogIn className="h-4 w-4" aria-hidden /> Sign in
             </Link>
           )}
+
+          <ThemeToggle />
 
           <button
             className="rounded-lg p-2 text-ink xl:hidden"

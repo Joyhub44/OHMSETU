@@ -29,7 +29,7 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
             Search
           </label>
           <input id="search-q" name="q" defaultValue={q} placeholder="Try: LED, 555, voltage divider, ESP32" className="flex-1 rounded-xl border border-line bg-navy-950 px-4 py-2.5 text-ink focus:border-cyan-ohm focus:outline-none" />
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-cyan-ohm px-4 py-2.5 text-sm font-semibold text-navy-950 hover:bg-cyan-bright">
+          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-cyan-ohm px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-cyan-bright">
             <Search className="h-4 w-4" /> Search
           </button>
         </form>
@@ -51,7 +51,7 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
               <Link href={h.href} className="card card-hover block p-4">
                 <div className="flex items-center gap-2">
                   <Badge tone={h.type === "Component" ? "cyan" : h.type === "Lesson" ? "emerald" : "muted"}>{h.type}</Badge>
-                  <span className="font-semibold text-white">{h.title}</span>
+                  <span className="font-semibold text-heading">{h.title}</span>
                 </div>
                 <p className="mt-1 line-clamp-2 text-sm text-muted">{h.description}</p>
               </Link>

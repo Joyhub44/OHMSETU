@@ -41,7 +41,7 @@ async function CompareTable({ searchParams }: { searchParams: Promise<{ items?: 
                   {list.map((c) => (
                     <th key={c.slug} className="p-3 align-bottom">
                       <SchematicSymbol kind={c.symbol} className="h-10 w-20 text-cyan-ohm" />
-                      <Link href={`/components/${c.slug}`} className="mt-2 block font-[family-name:var(--font-display)] text-base font-semibold text-white hover:text-cyan-ohm">
+                      <Link href={`/components/${c.slug}`} className="mt-2 block font-[family-name:var(--font-display)] text-base font-semibold text-heading hover:text-cyan-ohm">
                         {c.name}
                       </Link>
                     </th>

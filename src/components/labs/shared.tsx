@@ -17,7 +17,7 @@ export function LabPanel({
   return (
     <div className="card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">{title}</h3>
+        <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-heading">{title}</h3>
         <ModeBadge mode={mode} />
       </div>
       <div className="mt-4">{children}</div>

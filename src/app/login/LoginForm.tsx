@@ -39,7 +39,7 @@ export function LoginForm() {
     return (
       <div className="card w-full max-w-md p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-ohm" />
-        <p className="mt-3 text-lg font-semibold text-white">You&apos;re signed in</p>
+        <p className="mt-3 text-lg font-semibold text-heading">You&apos;re signed in</p>
         <p className="text-sm text-muted">{user.email}</p>
         <div className="mt-6 flex justify-center gap-3">
           <Button onClick={() => router.push("/dashboard")}>Go to dashboard</Button>
@@ -54,7 +54,7 @@ export function LoginForm() {
     <div className="card w-full max-w-md p-8">
       <div className="flex flex-col items-center text-center">
         <LogoMark size={48} />
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-white">{mode === "signin" ? "Welcome back" : "Create your free account"}</h1>
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-heading">{mode === "signin" ? "Welcome back" : "Create your free account"}</h1>
         <p className="mt-1 text-sm text-muted">Sync progress, saved parts and circuits across devices.</p>
       </div>
 

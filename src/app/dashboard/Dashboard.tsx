@@ -60,11 +60,11 @@ export function Dashboard() {
       {/* Profile & level */}
       <div className="card grid gap-6 p-6 md:grid-cols-[1fr_auto]">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-ohm to-emerald-ohm font-[family-name:var(--font-display)] text-2xl font-bold text-navy-950">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-ohm to-emerald-ohm font-[family-name:var(--font-display)] text-2xl font-bold text-on-accent">
             {String(name).slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xl font-semibold text-white">{name}</p>
+            <p className="truncate text-xl font-semibold text-heading">{name}</p>
             <p className="text-sm text-muted">
               Level {lvl.level} · {lvl.title} · {progress.xp} XP
             </p>
@@ -87,7 +87,7 @@ export function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Notifications */}
         <section id="notifications" className="card p-5 lg:col-span-1" aria-labelledby="notif-h">
-          <h2 id="notif-h" className="flex items-center gap-2 font-semibold text-white">
+          <h2 id="notif-h" className="flex items-center gap-2 font-semibold text-heading">
             <Bell className="h-4 w-4 text-cyan-ohm" /> Notifications
           </h2>
           {notifications.length === 0 ? (
@@ -109,7 +109,7 @@ export function Dashboard() {
         {/* Learning progress */}
         <section className="card p-5 lg:col-span-2" aria-labelledby="learn-h">
           <div className="flex items-center justify-between">
-            <h2 id="learn-h" className="flex items-center gap-2 font-semibold text-white">
+            <h2 id="learn-h" className="flex items-center gap-2 font-semibold text-heading">
               <GraduationCap className="h-4 w-4 text-cyan-ohm" /> Learning progress
             </h2>
             <span className="text-sm text-muted">{lessonPct}% of Foundations</span>
@@ -134,7 +134,7 @@ export function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Games */}
         <section className="card p-5" aria-labelledby="games-h">
-          <h2 id="games-h" className="flex items-center gap-2 font-semibold text-white">
+          <h2 id="games-h" className="flex items-center gap-2 font-semibold text-heading">
             <Trophy className="h-4 w-4 text-saffron" /> Game bests
           </h2>
           <ul className="mt-3 divide-y divide-line/60 text-sm">
@@ -152,7 +152,7 @@ export function Dashboard() {
 
         {/* Achievements */}
         <section className="card p-5" aria-labelledby="ach-h">
-          <h2 id="ach-h" className="flex items-center gap-2 font-semibold text-white">
+          <h2 id="ach-h" className="flex items-center gap-2 font-semibold text-heading">
             <Award className="h-4 w-4 text-saffron" /> Achievements · {progress.achievements.length}/{ACHIEVEMENTS.length}
           </h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -160,7 +160,7 @@ export function Dashboard() {
               const got = progress.achievements.includes(a.id);
               return (
                 <li key={a.id} className={`rounded-lg border p-3 text-sm ${got ? "border-saffron/50 bg-saffron/5" : "border-line opacity-60"}`}>
-                  <p className={got ? "font-semibold text-white" : "text-ink"}>{a.title}</p>
+                  <p className={got ? "font-semibold text-heading" : "text-ink"}>{a.title}</p>
                   <p className="text-xs text-muted">{a.description}</p>
                 </li>
               );
@@ -172,7 +172,7 @@ export function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Saved components */}
         <section className="card p-5" aria-labelledby="saved-h">
-          <h2 id="saved-h" className="flex items-center gap-2 font-semibold text-white">
+          <h2 id="saved-h" className="flex items-center gap-2 font-semibold text-heading">
             <Bookmark className="h-4 w-4 text-cyan-ohm" /> Saved components
           </h2>
           {progress.savedComponents.length === 0 ? (
@@ -195,7 +195,7 @@ export function Dashboard() {
 
         {/* Saved circuits */}
         <section className="card p-5" aria-labelledby="circ-h">
-          <h2 id="circ-h" className="flex items-center gap-2 font-semibold text-white">
+          <h2 id="circ-h" className="flex items-center gap-2 font-semibold text-heading">
             <CircuitBoard className="h-4 w-4 text-cyan-ohm" /> Saved circuits
           </h2>
           {circuits.length === 0 ? (
@@ -221,7 +221,7 @@ export function Dashboard() {
 
       {/* Activity */}
       <section className="card p-5" aria-labelledby="act-h">
-        <h2 id="act-h" className="font-semibold text-white">
+        <h2 id="act-h" className="font-semibold text-heading">
           Recent activity
         </h2>
         {progress.activity.length === 0 ? (

@@ -19,11 +19,11 @@ export default function ProjectsPage() {
         <div className="card mb-8 flex flex-col gap-4 border-cyan-ohm/40 p-6 sm:flex-row sm:items-center">
           <Sparkles className="h-8 w-8 shrink-0 text-cyan-ohm" aria-hidden />
           <div className="flex-1">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Have your own idea? {!AI_MENTOR_ENABLED && <span className="ml-2 align-middle text-xs font-medium text-warn">Coming soon</span>}</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">Have your own idea? {!AI_MENTOR_ENABLED && <span className="ml-2 align-middle text-xs font-medium text-warn">Coming soon</span>}</h2>
             <p className="text-sm text-muted">The AI Project Generator will let you describe it and get an architecture, BOM, wiring plan and firmware draft to refine. Drafts are clearly marked as unvalidated.</p>
           </div>
           {AI_MENTOR_ENABLED ? (
-            <Link href="/mentor?mode=project" className="rounded-xl bg-cyan-ohm px-4 py-2.5 text-sm font-semibold text-navy-950 hover:bg-cyan-bright">
+            <Link href="/mentor?mode=project" className="rounded-xl bg-cyan-ohm px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-cyan-bright">
               Generate a project
             </Link>
           ) : (
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
                   <Badge tone={p.difficulty === "Beginner" ? "emerald" : "cyan"}>{p.difficulty}</Badge>
                   {p.labPreset && <Badge tone="emerald">Simulatable</Badge>}
                 </div>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-heading">
                   <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0">{p.title}</Link>
                 </h2>
                 <p className="mt-2 text-sm text-muted">{p.summary}</p>

@@ -34,7 +34,7 @@ export function ComponentDiscovery() {
       </div>
       <div className="card p-6" aria-live="polite">
         <p className="text-xs uppercase tracking-widest text-cyan-ohm">{CATEGORIES[c.category].label}</p>
-        <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-white">{c.name}</h3>
+        <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-heading">{c.name}</h3>
         <p className="mt-2 text-ink">{c.tagline}</p>
         <p className="mt-3 text-sm text-muted">{c.summary}</p>
         <p className="mt-4 text-xs uppercase tracking-widest text-muted">Used in</p>
