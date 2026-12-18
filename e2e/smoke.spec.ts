@@ -63,11 +63,11 @@ test("dashboard shows the starting level for a new guest", async ({ page }) => {
   await expect(page.getByText(/Level 1/)).toBeVisible();
 });
 
-test("mentor explains when it is not configured", async ({ page, request }) => {
+test("mentor shows coming soon when switched off", async ({ page, request }) => {
   const status = await request.get("/api/mentor");
   const { configured } = (await status.json()) as { configured: boolean };
   await page.goto("/mentor");
-  if (!configured) await expect(page.getByText(/not configured on this deployment/)).toBeVisible();
+  if (!configured) await expect(page.getByText(/AI Mentor is on its way/)).toBeVisible();
   else await expect(page.getByPlaceholder(/LED need a resistor/)).toBeVisible();
 });
 

@@ -17,7 +17,7 @@ Create an API key in the Anthropic Console. It is used only by the server route 
 2. Add environment variables (Production and Preview):
    * `NEXT_PUBLIC_SUPABASE_URL`
    * `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   * `ANTHROPIC_API_KEY` (server-only; never prefix it with `NEXT_PUBLIC_`)
+   * `ANTHROPIC_API_KEY` (server-only; never prefix it with `NEXT_PUBLIC_`) and `NEXT_PUBLIC_AI_MENTOR_ENABLED=true`, only when you want the paid AI Mentor on
 3. Deploy. `npm run build` must pass; it prerenders 60+ pages.
 
 ## Notes

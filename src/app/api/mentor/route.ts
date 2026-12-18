@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { MentorRequest } from "@/lib/mentor/schema";
 import { buildSystemPrompt } from "@/lib/mentor/prompt";
 import { rateLimit } from "@/lib/mentor/rate-limit";
+import { AI_MENTOR_ENABLED } from "@/lib/features";
 
 export const maxDuration = 120;
 
@@ -9,12 +10,12 @@ const MODEL = "claude-opus-5-5";
 
 /** GET reports whether the mentor is configured, without revealing anything about the key. */
 export function GET() {
-  return Response.json({ configured: Boolean(process.env.ANTHROPIC_API_KEY) });
+  return Response.json({ configured: AI_MENTOR_ENABLED && Boolean(process.env.ANTHROPIC_API_KEY) });
 }
 
 export async function POST(req: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json({ error: "not_configured", message: "The AI Mentor is not configured on this deployment (ANTHROPIC_API_KEY is missing)." }, { status: 503 });
+  if (!AI_MENTOR_ENABLED || !process.env.ANTHROPIC_API_KEY) {
+    return Response.json({ error: "not_configured", message: "The AI Mentor is coming soon and is not enabled on this deployment." }, { status: 503 });
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";

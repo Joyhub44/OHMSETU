@@ -127,7 +127,7 @@ export function ComponentBrowser() {
       </ul>
       {list.length === 0 && (
         <p className="mt-8 rounded-xl border border-line p-6 text-center text-muted">
-          No components match. Try a broader term, or ask the <Link href="/mentor" className="text-cyan-ohm">AI Mentor</Link>.
+          No components match. Try a broader term, or check the <Link href="/knowledge#glossary" className="text-cyan-ohm">glossary</Link>.
         </p>
       )}
     </div>

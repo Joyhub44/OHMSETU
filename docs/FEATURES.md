@@ -33,9 +33,10 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 
 ## Project Studio
 - ✅ 5 projects with BOM and INR price ranges, connections, design maths, steps, code, troubleshooting, improvements, links to the lab
-- ✅ AI project generator (mentor "Project generator" mode; output labelled as an unvalidated draft)
+- 🟡 AI project generator (mentor "Project generator" mode; built, switched off with the mentor)
 
-## AI Mentor
+## AI Mentor (built, switched off: shown as "Coming soon" to avoid API cost)
+- Turn on: set `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` and `ANTHROPIC_API_KEY` in Vercel, then redeploy
 - ✅ Streaming chat with Claude (Explain, Project generator, Debug helper), grounded in component/lesson/project context
 - ✅ Server-only API key, input validation, per-instance rate limit, refusal fallback, safe Markdown rendering, "not configured" mode
 - 🟡 Conversation history is stored only in the browser

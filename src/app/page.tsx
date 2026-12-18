@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AI_MENTOR_ENABLED } from "@/lib/features";
 import { ArrowRight, Bot, BookOpen, CircuitBoard, Cpu, FlaskConical, Gamepad2, Hammer, Lightbulb, Sparkles, Users, Zap } from "lucide-react";
 import { COMPONENTS } from "@/data/components";
 import { CATEGORIES, type CategoryKey } from "@/data/types";
@@ -210,8 +211,8 @@ export default function Home() {
               <ButtonLink href="/projects">
                 <Hammer className="h-4 w-4" /> Browse projects
               </ButtonLink>
-              <ButtonLink href="/mentor?mode=project" variant="secondary">
-                <Sparkles className="h-4 w-4" /> Generate a project idea
+              <ButtonLink href={AI_MENTOR_ENABLED ? "/mentor?mode=project" : "/mentor"} variant="secondary">
+                <Sparkles className="h-4 w-4" /> {AI_MENTOR_ENABLED ? "Generate a project idea" : "AI project ideas: coming soon"}
               </ButtonLink>
             </div>
           </div>
@@ -230,13 +231,13 @@ export default function Home() {
       <Section id="mentor">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <SectionTitle eyebrow="AI Mentor" title="Ask why. Get the maths." description="The OHMSETU mentor, powered by Claude, explains concepts at your level, helps you debug with real measurements and drafts project plans, always reminding you to verify with datasheets and simulation." />
-            <ButtonLink href="/mentor" className="mt-8">
-              <Bot className="h-4 w-4" /> Ask the mentor
+            <SectionTitle eyebrow={AI_MENTOR_ENABLED ? "AI Mentor" : "AI Mentor · Coming soon"} title="Ask why. Get the maths." description="The OHMSETU mentor, powered by Claude, will explain concepts at your level, help you debug with real measurements and draft project plans, always reminding you to verify with datasheets and simulation." />
+            <ButtonLink href="/mentor" className="mt-8" variant={AI_MENTOR_ENABLED ? "primary" : "secondary"}>
+              <Bot className="h-4 w-4" /> {AI_MENTOR_ENABLED ? "Ask the mentor" : "See what's coming"}
             </ButtonLink>
           </div>
           <div className="card space-y-3 p-5 text-sm">
-            <p className="text-[11px] uppercase tracking-widest text-muted">Example conversation</p>
+            <p className="text-[11px] uppercase tracking-widest text-muted">{AI_MENTOR_ENABLED ? "Example conversation" : "Preview: example conversation"}</p>
             <p className="ml-auto max-w-[85%] rounded-2xl bg-cyan-ohm/10 px-4 py-2 text-ink">What resistor do I need for a red LED on 5 V?</p>
             <div className="max-w-[90%] rounded-2xl bg-navy-800/70 px-4 py-2 text-ink">
               <p>

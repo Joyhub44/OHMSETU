@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AI_MENTOR_ENABLED } from "@/lib/features";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, Bot, CheckCircle2, ExternalLink, FlaskConical, XCircle } from "lucide-react";
@@ -238,9 +239,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 </Link>
               ))}
             </div>
-            <Link href={`/mentor?topic=${encodeURIComponent(c.name)}&component=${c.slug}`} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-ohm/40 bg-cyan-ohm/10 px-4 py-2.5 text-sm font-semibold text-cyan-ohm hover:bg-cyan-ohm/20">
-              <Bot className="h-4 w-4" aria-hidden /> Ask the AI Mentor about the {c.name.split(" (")[0]}
-            </Link>
+            {AI_MENTOR_ENABLED ? (
+              <Link href={`/mentor?topic=${encodeURIComponent(c.name)}&component=${c.slug}`} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-cyan-ohm/40 bg-cyan-ohm/10 px-4 py-2.5 text-sm font-semibold text-cyan-ohm hover:bg-cyan-ohm/20">
+                <Bot className="h-4 w-4" aria-hidden /> Ask the AI Mentor about the {c.name.split(" (")[0]}
+              </Link>
+            ) : (
+              <Link href="/mentor" className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm text-muted hover:text-ink">
+                <Bot className="h-4 w-4" aria-hidden /> AI Mentor: coming soon
+              </Link>
+            )}
           </section>
         </div>
       </Container>

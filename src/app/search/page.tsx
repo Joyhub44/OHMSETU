@@ -38,9 +38,9 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
         {q && <p className="mb-4 text-sm text-muted">{hits.length} result{hits.length === 1 ? "" : "s"}</p>}
         {q && hits.length === 0 && (
           <div className="card p-6 text-sm text-muted">
-            Nothing matched. Try a broader word, browse the <Link href="/components" className="text-cyan-ohm hover:underline">Component Universe</Link> or ask the{" "}
-            <Link href={`/mentor?topic=${encodeURIComponent(q.slice(0, 100))}`} className="text-cyan-ohm hover:underline">
-              AI Mentor
+            Nothing matched. Try a broader word, browse the <Link href="/components" className="text-cyan-ohm hover:underline">Component Universe</Link> or check the{" "}
+            <Link href="/knowledge#glossary" className="text-cyan-ohm hover:underline">
+              glossary
             </Link>
             .
           </div>

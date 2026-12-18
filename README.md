@@ -14,7 +14,7 @@
 | Virtual Lab | `/lab` | Breadboard with resistors, LEDs, diodes, zeners, capacitors, push buttons and NPN transistors; MNA circuit solver; DC supply, multimeter, oscilloscope (RC transients); save locally or to the cloud, export/import JSON, SPICE netlist, share links; 8 example circuits |
 | Play | `/play` | 5 games: Circuit Rescue (solver-based fault finding), Resistance Challenge, Logic Gate Challenge, Color Code Sprint, Symbol Memory Match; difficulty levels, XP, levels, achievements, streaks, daily challenge, personal bests and a Supabase leaderboard |
 | Project Studio | `/projects` | 5 guided projects with BOM and INR price ranges, connections, design maths, steps, code, troubleshooting |
-| AI Mentor | `/mentor` | Claude-powered chat with Explain, Project generator and Debug modes, grounded in OHMSETU component data |
+| AI Mentor | `/mentor` | Built but switched off ("Coming soon") to avoid API cost. Claude-powered chat with Explain, Project generator and Debug modes; enable with `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` + `ANTHROPIC_API_KEY` |
 | Knowledge Hub | `/knowledge` | 7 design calculators, colour-code and preferred-value tables, SI prefixes, safety guide, glossary |
 | Account | `/login`, `/dashboard`, `/settings` | Supabase email auth (or guest mode), progress, notifications, achievements, saved parts and circuits, data export/import, plan info |
 | Search | `/search` | Components, lessons, projects, games and glossary |
