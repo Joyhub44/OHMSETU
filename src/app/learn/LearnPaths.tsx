@@ -22,7 +22,7 @@ export function LearnPaths() {
                   <Badge tone={path.level === "Beginner" ? "emerald" : "cyan"}>{path.level}</Badge>
                   {path.status === "planned" && <Badge tone="warn">In development</Badge>}
                 </div>
-                <h2 id={`path-${path.id}`} className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-white">{path.title}</h2>
+                <h2 id={`path-${path.id}`} className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">{path.title}</h2>
                 <p className="mt-1 max-w-2xl text-sm text-muted">{path.description}</p>
               </div>
               {path.status === "available" && (
@@ -32,7 +32,7 @@ export function LearnPaths() {
                     <div className="h-full bg-gradient-to-r from-teal-ohm to-cyan-ohm" style={{ width: `${pct}%` }} />
                   </div>
                   {next && (
-                    <Link href={`/learn/${next.id}`} className="mt-3 block rounded-xl bg-cyan-ohm px-4 py-2 text-center text-sm font-semibold text-navy-950 hover:bg-cyan-bright">
+                    <Link href={`/learn/${next.id}`} className="mt-3 block rounded-xl bg-cyan-ohm px-4 py-2 text-center text-sm font-semibold text-on-accent hover:bg-cyan-bright">
                       {done === 0 ? "Start path" : "Continue"}
                     </Link>
                   )}
@@ -49,7 +49,7 @@ export function LearnPaths() {
                       <Link href={`/learn/${l.id}`} className="flex items-start gap-3 rounded-xl border border-line bg-navy-950/50 p-4 transition hover:border-cyan-ohm/50">
                         {complete ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-ohm" aria-label="Completed" /> : <Circle className="mt-0.5 h-5 w-5 shrink-0 text-muted" aria-label="Not started" />}
                         <span className="flex-1">
-                          <span className="block font-semibold text-white">{l.order}. {l.title}</span>
+                          <span className="block font-semibold text-heading">{l.order}. {l.title}</span>
                           <span className="block text-sm text-muted">{l.goal}</span>
                           <span className="mt-1 flex items-center gap-3 text-xs text-muted">
                             <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" aria-hidden />{l.minutes} min</span>

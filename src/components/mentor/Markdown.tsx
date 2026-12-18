@@ -16,7 +16,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
     const t = m[0];
     const k = `${keyBase}-${i++}`;
     if (m[1]) out.push(<code key={k} className="rounded bg-navy-800 px-1 py-0.5 font-mono text-[0.85em] text-cyan-bright">{t.slice(1, -1)}</code>);
-    else if (m[2]) out.push(<strong key={k} className="text-white">{t.slice(2, -2)}</strong>);
+    else if (m[2]) out.push(<strong key={k} className="text-heading">{t.slice(2, -2)}</strong>);
     else if (m[3]) out.push(<em key={k}>{t.slice(1, -1)}</em>);
     else if (m[4]) {
       const lm = /\[([^\]]+)\]\(([^)\s]+)\)/.exec(t)!;
@@ -62,7 +62,7 @@ export function Markdown({ text }: { text: string }) {
     }
     const h = /^(#{1,4})\s+(.*)$/.exec(line);
     if (h) {
-      const cls = h[1].length <= 2 ? "mt-4 text-lg font-semibold text-white" : "mt-3 font-semibold text-white";
+      const cls = h[1].length <= 2 ? "mt-4 text-lg font-semibold text-heading" : "mt-3 font-semibold text-heading";
       blocks.push(
         <p key={k++} className={cls}>
           {inline(h[2], `h${k}`)}
@@ -90,7 +90,7 @@ export function Markdown({ text }: { text: string }) {
                 <tr key={ri} className="border-b border-line/60">
                   {r.map((c, ci) =>
                     ri === 0 ? (
-                      <th key={ci} className="px-2 py-1 font-semibold text-white">
+                      <th key={ci} className="px-2 py-1 font-semibold text-heading">
                         {inline(c, `t${ri}-${ci}`)}
                       </th>
                     ) : (

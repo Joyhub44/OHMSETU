@@ -21,7 +21,7 @@ export function LogoMark({ size = 36, className = "" }: { size?: number; classNa
         strokeLinejoin="round"
       />
       {/* Microchip keystone */}
-      <rect x="25" y="18" width="14" height="14" rx="2.5" fill="#08112a" stroke="#22d3ee" strokeWidth="2" />
+      <rect x="25" y="18" width="14" height="14" rx="2.5" fill="var(--color-navy-900)" stroke="#22d3ee" strokeWidth="2" />
       <rect x="29" y="22" width="6" height="6" rx="1" fill="#22d3ee" />
       {[21, 25, 29].map((y) => (
         <g key={y}>
@@ -31,7 +31,7 @@ export function LogoMark({ size = 36, className = "" }: { size?: number; classNa
       ))}
       {/* Tricolour waveform */}
       <path d="M8 58 L18 58 L21 54" fill="none" stroke="#ff9933" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M21 54 L26 61 L32 54 L38 61 L43 54" fill="none" stroke="#e6edf7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M21 54 L26 61 L32 54 L38 61 L43 54" fill="none" stroke="var(--color-ink)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M43 54 L46 58 L56 58" fill="none" stroke="#138808" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );

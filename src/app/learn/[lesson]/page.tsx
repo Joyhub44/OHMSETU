@@ -29,7 +29,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
       <section className="border-b border-line/60 bg-circuit">
         <Container className="max-w-4xl py-10">
           <nav className="text-xs text-muted"><Link href="/learn" className="hover:text-cyan-ohm">Electronics Foundations</Link> / Lesson {l.order} of {ALL_LESSONS.length}</nav>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-white sm:text-4xl">{l.title}</h1>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-heading sm:text-4xl">{l.title}</h1>
           <p className="mt-2 text-lg text-muted">{l.goal}</p>
           <div className="mt-4 flex gap-1" aria-hidden>
             {ALL_LESSONS.map((x) => (
@@ -65,7 +65,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
         </section>
 
         <section id="experiment">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-white">Experiment</h2>
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Experiment</h2>
           <p className="mb-4 mt-1 text-sm text-muted">Change the values and watch what happens before you take the knowledge check.</p>
           <LessonInteractive widget={l.widget} />
           {l.labPreset && (
@@ -76,12 +76,12 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
         </section>
 
         <section id="check">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-white">Knowledge check</h2>
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Knowledge check</h2>
           <LessonQuiz lessonId={l.id} title={l.title} questions={l.quiz} />
         </section>
 
         <section>
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Components in this lesson</h2>
+          <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">Components in this lesson</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {l.components.map((s) => {
               const c = getComponent(s);

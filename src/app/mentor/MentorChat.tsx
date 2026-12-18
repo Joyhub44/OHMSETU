@@ -186,7 +186,7 @@ export function MentorChat({
           {messages.length === 0 ? (
             <div className="py-6 text-center">
               <Sparkles className="mx-auto h-8 w-8 text-cyan-ohm" aria-hidden />
-              <p className="mt-3 text-lg font-semibold text-white">{MENTOR_MODES[mode].label}</p>
+              <p className="mt-3 text-lg font-semibold text-heading">{MENTOR_MODES[mode].label}</p>
               <p className="text-sm text-muted">{MENTOR_MODES[mode].hint}</p>
               <div className="mx-auto mt-5 grid max-w-2xl gap-2">
                 {STARTERS[mode].map((s) => (

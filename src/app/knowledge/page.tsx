@@ -25,7 +25,7 @@ export default function KnowledgePage() {
 
         <section id="reference" className="grid gap-6 lg:grid-cols-3">
           <div className="card p-5 lg:col-span-2">
-            <h2 className="font-semibold text-white">Resistor colour code (IEC 60062)</h2>
+            <h2 className="font-semibold text-heading">Resistor colour code (IEC 60062)</h2>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="text-xs text-muted">
@@ -54,7 +54,7 @@ export default function KnowledgePage() {
           </div>
           <div className="space-y-6">
             <div className="card p-5">
-              <h2 className="font-semibold text-white">SI prefixes</h2>
+              <h2 className="font-semibold text-heading">SI prefixes</h2>
               <ul className="mt-3 space-y-1 text-sm">
                 {SI_PREFIXES.map((p) => (
                   <li key={p.prefix} className="flex justify-between">
@@ -67,7 +67,7 @@ export default function KnowledgePage() {
               </ul>
             </div>
             <div className="card p-5">
-              <h2 className="font-semibold text-white">Preferred values (IEC 60063)</h2>
+              <h2 className="font-semibold text-heading">Preferred values (IEC 60063)</h2>
               <p className="mt-2 text-xs text-muted">E12 (±10%)</p>
               <p className="font-mono text-sm text-ink">{E12.map((v) => v.toFixed(1)).join(" ")}</p>
               <p className="mt-2 text-xs text-muted">E24 (±5%)</p>
@@ -92,7 +92,7 @@ export default function KnowledgePage() {
           <dl className="mt-6 grid gap-4 md:grid-cols-2">
             {GLOSSARY.map((g) => (
               <div key={g.term} id={g.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="card p-4">
-                <dt className="font-semibold text-white">{g.term}</dt>
+                <dt className="font-semibold text-heading">{g.term}</dt>
                 <dd className="mt-1 text-sm text-muted">
                   {g.definition}{" "}
                   {g.link && (

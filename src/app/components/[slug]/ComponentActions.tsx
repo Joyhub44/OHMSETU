@@ -16,7 +16,7 @@ export function ComponentActions({ slug, name }: { slug: string; name: string })
       <button
         onClick={() => toggleSavedComponent(slug)}
         aria-pressed={saved}
-        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${saved ? "border border-emerald-ohm/50 bg-emerald-ohm/10 text-emerald-ohm" : "bg-cyan-ohm text-navy-950 hover:bg-cyan-bright"}`}
+        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${saved ? "border border-emerald-ohm/50 bg-emerald-ohm/10 text-emerald-ohm" : "bg-cyan-ohm text-on-accent hover:bg-cyan-bright"}`}
       >
         {saved ? <BookmarkCheck className="h-4 w-4" aria-hidden /> : <Bookmark className="h-4 w-4" aria-hidden />}
         {saved ? "Saved to your library" : `Save ${name.split(" (")[0]}`}

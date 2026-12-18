@@ -43,7 +43,7 @@ export function Footer() {
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
             <span className="flex h-2 w-6 overflow-hidden rounded-full">
               <span className="flex-1 bg-saffron" />
-              <span className="flex-1 bg-white" />
+              <span className="flex-1 bg-flag-white" />
               <span className="flex-1 bg-india-green" />
             </span>
             Made in India. Built for the World.

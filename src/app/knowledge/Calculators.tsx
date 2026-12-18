@@ -26,7 +26,7 @@ function Calc({ title, formula, children }: { title: string; formula: string; ch
   return (
     <div className="card flex flex-col p-5">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-semibold text-white">{title}</h3>
+        <h3 className="font-semibold text-heading">{title}</h3>
         <ModeBadge mode="calculated" />
       </div>
       <p className="mt-1 font-mono text-xs text-cyan-bright">{formula}</p>

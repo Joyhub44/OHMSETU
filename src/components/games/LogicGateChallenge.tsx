@@ -64,7 +64,7 @@ export function LogicGateChallenge({ seed, difficulty, onFinish }: GameProps) {
         </p>
         <ModeBadge mode="calculated" />
       </div>
-      <p className="mt-3 font-mono text-lg text-white">{layout.expression}</p>
+      <p className="mt-3 font-mono text-lg text-heading">{layout.expression}</p>
 
       <div className="mt-4 flex flex-wrap gap-4">
         {gates.map((g, k) => (
@@ -113,9 +113,9 @@ export function LogicGateChallenge({ seed, difficulty, onFinish }: GameProps) {
         </table>
       </div>
 
-      {status === "solved" && <p className="mt-4 rounded-lg border border-emerald-ohm/40 bg-emerald-ohm/10 p-3 text-sm text-white" role="status">Match! Your network reproduces the truth table.</p>}
+      {status === "solved" && <p className="mt-4 rounded-lg border border-emerald-ohm/40 bg-emerald-ohm/10 p-3 text-sm text-heading" role="status">Match! Your network reproduces the truth table.</p>}
       {status === "skipped" && (
-        <p className="mt-4 rounded-lg border border-warn/40 bg-warn/10 p-3 text-sm text-white" role="status">
+        <p className="mt-4 rounded-lg border border-warn/40 bg-warn/10 p-3 text-sm text-heading" role="status">
           One solution: {p.hidden.map((g, i) => `G${i + 1} = ${g}`).join(", ")}.
         </p>
       )}
