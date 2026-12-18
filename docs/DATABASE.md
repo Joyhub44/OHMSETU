@@ -1,12 +1,12 @@
 # Database schema
 
-The schema lives in [`supabase/migrations/20261218000000_init.sql`](../supabase/migrations/20261218000000_init.sql). It was verified by applying it to PostgreSQL 16 with a stub `auth` schema and exercising the RLS policies.
+The schema lives in [`supabase/migrations/20261218000000_init.sql`](../supabase/migrations/20261218000000_init.sql), followed by [`20261218100000_security_hardening.sql`](../supabase/migrations/20261218100000_security_hardening.sql), which moves the SECURITY DEFINER helpers (`has_role`, `handle_new_user`, the leaderboard reader) into a `private` schema that the API does not expose. It was verified by applying it to PostgreSQL 16 with a stub `auth` schema and exercising the RLS policies.
 
 ## Tables
 
 | Group | Tables | Notes |
 | --- | --- | --- |
-| Users & roles | `profiles`, `user_roles` | A trigger creates a profile and the `learner` role on sign-up. `has_role()` helper for policies. Roles: learner, educator, moderator, admin |
+| Users & roles | `profiles`, `user_roles` | A trigger creates a profile and the `learner` role on sign-up. `private.has_role()` helper for policies. Roles: learner, educator, moderator, admin |
 | Components | `component_categories`, `components`, `component_specs`, `datasheets` | For moving content from `src/data` into the database later; published rows are public, educators/admins edit |
 | Learning | `learning_paths`, `lessons`, `quizzes`, `user_progress`, `achievements`, `user_achievements` | `user_progress.state` holds the client progress snapshot (used today) |
 | Games | `game_sessions`, view `game_leaderboard` | Players insert only their own rows; score capped by a CHECK constraint; the view exposes only display name and best score |
