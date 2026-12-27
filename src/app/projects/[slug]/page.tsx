@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, FlaskConical, Lightbulb, Wrench } from "lucide-react";
 import { PRICE_NOTE, PROJECTS, getProject } from "@/data/projects";
+import { kitForProject } from "@/data/kits";
 import { getComponent } from "@/data/components";
 import { Badge, Container } from "@/components/ui/primitives";
 import { CodeBlock } from "@/components/ui/CodeBlock";
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
+  const kit = kitForProject(p.slug);
   const [lo, hi] = p.bom.reduce(([a, b], i) => [a + i.inr[0] * i.qty, b + i.inr[1] * i.qty], [0, 0]);
 
   return (
@@ -91,6 +93,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </table>
           </div>
           <p className="mt-2 text-xs text-muted">{PRICE_NOTE}</p>
+          {kit && (
+            <p className="mt-3 text-sm text-muted">
+              The parts for this project are listed in the <Link href={`/kits/${kit.slug}`} className="font-semibold text-cyan-ohm hover:underline">{kit.name}</Link>, with anything you need to add.
+            </p>
+          )}
         </section>
 
         <section>

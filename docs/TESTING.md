@@ -6,7 +6,7 @@
 npm test
 ```
 
-59 tests covering:
+66 tests covering:
 
 * **Circuit solver**: Ohm's law, dividers, LED and diode operating points against hand calculations, zener regulation, BJT saturation, capacitor charging against the analytic RC curve, shorted-source and singular-matrix detection.
 * **Breadboard**: strip/rail connectivity, netlist generation, presets, import validation.

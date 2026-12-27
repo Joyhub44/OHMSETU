@@ -18,6 +18,7 @@ const cols = [
     links: [
       ["/lab", "Virtual Lab"],
       ["/projects", "Project Studio"],
+      ["/kits", "Kits"],
       ["/play", "OHMSETU Play"],
       ["/mentor", "AI Mentor"],
     ],

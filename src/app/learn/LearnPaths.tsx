@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Circle, Clock, Lock } from "lucide-react";
+import { CheckCircle2, Circle, Clock, Lock, Package } from "lucide-react";
+import { getKit } from "@/data/kits";
 import { LEARNING_PATHS } from "@/data/lessons";
 import { useApp } from "@/lib/app-state";
 import { Badge } from "@/components/ui/primitives";
@@ -13,6 +14,7 @@ export function LearnPaths() {
       {LEARNING_PATHS.map((path) => {
         const done = path.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
         const pct = path.lessons.length ? Math.round((done / path.lessons.length) * 100) : 0;
+        const kit = getKit(path.id);
         const next = path.lessons.find((l) => !progress.completedLessons.includes(l.id));
         return (
           <section key={path.id} className="card p-6" aria-labelledby={`path-${path.id}`}>
@@ -69,6 +71,11 @@ export function LearnPaths() {
                   </li>
                 ))}
               </ul>
+            )}
+            {kit && (
+              <Link href={`/kits/${kit.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-ohm hover:underline">
+                <Package className="h-4 w-4" aria-hidden /> Parts for this level: {kit.name}
+              </Link>
             )}
           </section>
         );
