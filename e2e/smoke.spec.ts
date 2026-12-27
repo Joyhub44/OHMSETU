@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge"];
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
 
 test.describe("every main page renders without errors", () => {
   for (const path of PAGES) {
@@ -74,4 +74,20 @@ test("mentor shows coming soon when switched off", async ({ page, request }) => 
 test("mentor API rejects malformed requests", async ({ request }) => {
   const res = await request.post("/api/mentor", { data: { messages: [] } });
   expect([400, 503]).toContain(res.status());
+});
+
+test("hardware updates can be filtered and link to their sources", async ({ page }) => {
+  await page.goto("/updates");
+  const cards = page.locator("[data-update]");
+  const all = await cards.count();
+  await page.getByRole("button", { name: /^Sensors/ }).click();
+  const sensors = await cards.count();
+  expect(sensors).toBeGreaterThan(0);
+  expect(sensors).toBeLessThan(all);
+  await expect(cards.first().getByRole("link").first()).toHaveAttribute("href", /^https:\/\//);
+});
+
+test("Tarangg YouTube channel is linked from every page footer", async ({ page }) => {
+  await page.goto("/learn");
+  await expect(page.locator("footer").getByRole("link", { name: /Tarangg/ })).toHaveAttribute("href", "https://www.youtube.com/@tarangg.bharat");
 });

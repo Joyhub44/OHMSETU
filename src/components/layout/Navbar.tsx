@@ -17,6 +17,7 @@ export const NAV_LINKS = [
   { href: "/lab", label: "Virtual Lab" },
   { href: "/projects", label: "Projects" },
   { href: "/knowledge", label: "Knowledge Hub" },
+  { href: "/updates", label: "Updates" },
   { href: "/community", label: "Community" },
   { href: "/mentor", label: "AI Mentor" },
 ];
@@ -38,7 +39,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-navy-950/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 xl:gap-2">
         <Link href="/" aria-label="OHMSETU home" className="shrink-0">
           <Logo compact />
         </Link>
@@ -48,7 +49,7 @@ export function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-sm transition-colors 2xl:px-2.5 ${
+              className={`whitespace-nowrap rounded-lg px-1.5 py-1.5 text-sm transition-colors ${
                 isActive(l.href) ? "bg-cyan-ohm/10 text-cyan-ohm" : "text-muted hover:text-ink"
               }`}
             >
@@ -64,7 +65,7 @@ export function Navbar() {
               e.preventDefault();
               router.push(`/search?q=${encodeURIComponent(q)}`);
             }}
-            className="hidden items-center rounded-lg border border-line bg-navy-900 px-2 md:flex xl:hidden 2xl:flex"
+            className="hidden items-center rounded-lg border border-line bg-navy-900 px-2 md:flex xl:hidden"
           >
             <Search className="h-4 w-4 text-muted" aria-hidden />
             <input
@@ -75,7 +76,7 @@ export function Navbar() {
               className="w-40 bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-muted/70 lg:w-48"
             />
           </form>
-          <Link href="/search" className="rounded-lg p-2 text-muted hover:text-ink md:hidden xl:block 2xl:hidden" aria-label="Search">
+          <Link href="/search" className="rounded-lg p-2 text-muted hover:text-ink md:hidden xl:block" aria-label="Search">
             <Search className="h-5 w-5" />
           </Link>
 

@@ -3,8 +3,8 @@
 Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (labelled as such in the app)
 
 ## Platform
-- ✅ Responsive app shell, navigation (9 sections), mobile menu, skip link, 404 page
-- ✅ Global search (components, lessons, projects, games, glossary)
+- ✅ Responsive app shell, navigation (10 sections), mobile menu, skip link, 404 page
+- ✅ Global search (components, lessons, projects, games, glossary, hardware updates)
 - ✅ Guest mode with local progress; Supabase email sign-up/sign-in; local→cloud progress merge and sync
 - ✅ Dashboard: profile, level, XP, streak, notifications (daily challenge, streak, next lesson), achievements, saved components, saved circuits, activity
 - ✅ Settings: display name, sign out, progress export/import/reset, language selector (English; Hindi ⏳), plan & subscription (Free beta; paid plans ⏳ and clearly stated)
@@ -44,11 +44,16 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 ## Knowledge Hub
 - ✅ 7 calculators (Ohm's law/power, LED resistor, divider, RC, NE555 astable, LM317, reactance), colour-code and E12/E24 tables, SI prefixes, safety guide, glossary
 
+## Hardware updates
+- ✅ `/updates`: dated, sourced news on boards, MCUs and sensors, with category filters and an "upcoming only" filter
+- 🟡 Entries are added by hand in `src/data/updates.ts`; there is no automatic feed
+
 ## Community
+- ✅ Tarangg YouTube channel linked from the footer, homepage and updates page
 - ✅ Circuit share links, leaderboards
 - ⏳ Profiles, showcases, discussions, clubs, challenges (schema ready)
 
 ## Engineering
 - ✅ Supabase migration with RLS on every table (verified on PostgreSQL 16)
-- ✅ 56 unit tests, 48 Playwright checks (desktop + mobile), lint, typecheck, production build
+- ✅ 59 unit tests, 54 Playwright checks (desktop + mobile), lint, typecheck, production build
 - ✅ Vercel-ready; `.env.example`; no secrets in the frontend
