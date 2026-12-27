@@ -17,6 +17,7 @@
 | Kits | `/kits` | One parts kit per learning path with full contents, uses and a copyable parts list. Not on sale yet: no prices are shown until a real offer is added in `src/data/kits.ts` |
 | AI Mentor | `/mentor` | Built but switched off ("Coming soon") to avoid API cost. Claude-powered chat with Explain, Project generator and Debug modes; enable with `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` + `ANTHROPIC_API_KEY` |
 | Knowledge Hub | `/knowledge` | 7 design calculators, colour-code and preferred-value tables, SI prefixes, safety guide, glossary |
+| Hardware updates | `/updates` | Dated, sourced news on boards, MCUs and sensors (edited in `src/data/updates.ts`) |
 | Account | `/login`, `/dashboard`, `/settings` | Supabase email auth (or guest mode), progress, notifications, achievements, saved parts and circuits, data export/import, plan info |
 | Search | `/search` | Components, lessons, projects, games and glossary |
 | Community | `/community` | Honest status page: what works today (shared circuits, leaderboards) and what is planned |

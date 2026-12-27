@@ -3,10 +3,11 @@ import { ALL_LESSONS } from "@/data/lessons";
 import { PROJECTS } from "@/data/projects";
 import { KITS, kitItems, kitPath } from "@/data/kits";
 import { GLOSSARY } from "@/data/knowledge";
+import { UPDATES } from "@/data/updates";
 import { GAMES } from "@/lib/games/catalog";
 
 export interface SearchHit {
-  type: "Component" | "Lesson" | "Project" | "Kit" | "Game" | "Glossary";
+  type: "Component" | "Lesson" | "Project" | "Kit" | "Game" | "Glossary" | "Update";
   title: string;
   description: string;
   href: string;
@@ -40,5 +41,7 @@ export function siteSearch(query: string): SearchHit[] {
   for (const g of GAMES) if (matches(q, g.title, g.tagline, g.skill, g.description)) hits.push({ type: "Game", title: g.title, description: g.tagline, href: `/play/${g.id}` });
   for (const t of GLOSSARY)
     if (matches(q, t.term, t.definition)) hits.push({ type: "Glossary", title: t.term, description: t.definition, href: `/knowledge#${t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });
+  for (const u of UPDATES)
+    if (matches(q, u.title, u.maker, u.summary, u.facts.join(" "))) hits.push({ type: "Update", title: u.title, description: u.summary, href: `/updates#${u.id}` });
   return hits;
 }

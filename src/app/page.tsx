@@ -13,12 +13,15 @@ const PATHS = [
   { href: "/play", label: "Play", blurb: "Earn XP in games", icon: Gamepad2, tone: "amber" },
   { href: "/projects", label: "Projects", blurb: "Make real things", icon: Hammer, tone: "violet" },
 ] as const;
+import { UPDATES } from "@/data/updates";
 import { COMPONENTS } from "@/data/components";
 import { CATEGORIES, type CategoryKey } from "@/data/types";
 import { PROJECTS } from "@/data/projects";
 import { LEARNING_PATHS } from "@/data/lessons";
 import { GAMES } from "@/lib/games/catalog";
 import { Badge, ButtonLink, Container, SectionTitle, chip, type AccentTone } from "@/components/ui/primitives";
+import { UpdateCard } from "@/components/updates/UpdateCard";
+import { TaranggLink } from "@/components/layout/TaranggLink";
 import { LogoMark } from "@/components/layout/Logo";
 import { HeroCircuit } from "@/components/home/HeroCircuit";
 import { ComponentDiscovery } from "@/components/home/ComponentDiscovery";
@@ -175,6 +178,21 @@ export default function Home() {
             </Link>
           ))}
         </div>
+      </Section>
+
+      {/* 4b. Hardware updates */}
+      <Section id="updates">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle tone="amber" eyebrow="Hardware updates" title="What's new in boards, chips and sensors." description="Real announcements, each with its date and a link to the source." />
+          <ButtonLink href="/updates" variant="secondary">
+            See all updates <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {UPDATES.slice(0, 3).map((u) => (
+            <UpdateCard key={u.id} update={u} compact />
+          ))}
+        </ul>
       </Section>
 
       {/* 5. Virtual Lab preview */}
@@ -360,9 +378,12 @@ export default function Home() {
               Project showcases, circuit sharing, discussions and mentoring circles are on the roadmap. Today you can already share any Virtual Lab circuit with a link.
             </p>
           </div>
-          <ButtonLink href="/community" variant="secondary">
-            See what&apos;s coming
-          </ButtonLink>
+          <div className="flex flex-wrap gap-3">
+            <TaranggLink />
+            <ButtonLink href="/community" variant="secondary">
+              See what&apos;s coming
+            </ButtonLink>
+          </div>
         </div>
       </Section>
 

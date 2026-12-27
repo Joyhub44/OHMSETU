@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { TaranggLink } from "./TaranggLink";
 
 const cols = [
   {
@@ -8,6 +9,7 @@ const cols = [
       ["/components", "Component Universe"],
       ["/learn", "Learning paths"],
       ["/knowledge", "Knowledge Hub"],
+      ["/updates", "Hardware updates"],
       ["/search", "Search"],
     ],
   },
@@ -49,6 +51,9 @@ export function Footer() {
             </span>
             Made in India. Built for the World.
           </p>
+          <div className="mt-4">
+            <TaranggLink />
+          </div>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
