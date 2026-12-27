@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { href: "/play", label: "Play" },
   { href: "/lab", label: "Virtual Lab" },
   { href: "/projects", label: "Projects" },
+  { href: "/kits", label: "Kits" },
   { href: "/knowledge", label: "Knowledge Hub" },
   { href: "/community", label: "Community" },
   { href: "/mentor", label: "AI Mentor" },

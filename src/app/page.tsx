@@ -22,6 +22,7 @@ import { Badge, ButtonLink, Container, SectionTitle, chip, type AccentTone } fro
 import { LogoMark } from "@/components/layout/Logo";
 import { HeroCircuit } from "@/components/home/HeroCircuit";
 import { ComponentDiscovery } from "@/components/home/ComponentDiscovery";
+import { KitCards } from "@/components/kits/KitCards";
 import { OhmsLawWidget } from "@/components/labs/LessonWidgets";
 
 function Section({ id, children, className = "" }: { id: string; children: React.ReactNode; className?: string }) {
@@ -334,6 +335,14 @@ export default function Home() {
               )}
             </div>
           ))}
+        </div>
+      </Section>
+
+      {/* 10b. Kits */}
+      <Section id="kits">
+        <SectionTitle tone="amber" eyebrow="Kits" title="A box of parts for every level." description="See exactly what goes in each kit, what it is for and what you can build with it." />
+        <div className="mt-10">
+          <KitCards />
         </div>
       </Section>
 

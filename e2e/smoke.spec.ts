@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { KITS } from "../src/data/kits";
 
-const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge"];
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge"];
 
 test.describe("every main page renders without errors", () => {
   for (const path of PAGES) {
@@ -74,4 +75,13 @@ test("mentor shows coming soon when switched off", async ({ page, request }) => 
 test("mentor API rejects malformed requests", async ({ request }) => {
   const res = await request.post("/api/mentor", { data: { messages: [] } });
   expect([400, 503]).toContain(res.status());
+});
+
+test("kits without an offer show no price and no buy button", async ({ page }) => {
+  for (const { slug } of KITS.filter((k) => !k.offer)) {
+    await page.goto(`/kits/${slug}`);
+    await expect(page.getByText("Not on sale yet")).toBeVisible();
+    await expect(page.getByRole("link", { name: /buy this kit/i })).toHaveCount(0);
+    await expect(page.locator("article")).not.toContainText("₹");
+  }
 });

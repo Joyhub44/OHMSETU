@@ -3,8 +3,8 @@
 Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (labelled as such in the app)
 
 ## Platform
-- ✅ Responsive app shell, navigation (9 sections), mobile menu, skip link, 404 page
-- ✅ Global search (components, lessons, projects, games, glossary)
+- ✅ Responsive app shell, navigation (10 sections), mobile menu, skip link, 404 page
+- ✅ Global search (components, lessons, projects, kits, games, glossary)
 - ✅ Guest mode with local progress; Supabase email sign-up/sign-in; local→cloud progress merge and sync
 - ✅ Dashboard: profile, level, XP, streak, notifications (daily challenge, streak, next lesson), achievements, saved components, saved circuits, activity
 - ✅ Settings: display name, sign out, progress export/import/reset, language selector (English; Hindi ⏳), plan & subscription (Free beta; paid plans ⏳ and clearly stated)
@@ -35,6 +35,10 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - ✅ 5 projects with BOM and INR price ranges, connections, design maths, steps, code, troubleshooting, improvements, links to the lab
 - 🟡 AI project generator (mentor "Project generator" mode; built, switched off with the mentor)
 
+## Kits
+- ✅ One kit per learning path (4), with contents, purpose of each part, what else is needed, matching projects and a copyable parts list
+- ⏳ Buying: no kit is on sale yet, so no price or buy button is shown. To sell one, add `offer: { seller, priceInr, url }` to it in `src/data/kits.ts`; the link can be a payment page or a partner's product page
+
 ## AI Mentor (built, switched off: shown as "Coming soon" to avoid API cost)
 - Turn on: set `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` and `ANTHROPIC_API_KEY` in Vercel, then redeploy
 - ✅ Streaming chat with Claude (Explain, Project generator, Debug helper), grounded in component/lesson/project context
@@ -50,5 +54,5 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 
 ## Engineering
 - ✅ Supabase migration with RLS on every table (verified on PostgreSQL 16)
-- ✅ 56 unit tests, 48 Playwright checks (desktop + mobile), lint, typecheck, production build
+- ✅ 63 unit tests, 56 Playwright checks (desktop + mobile), lint, typecheck, production build
 - ✅ Vercel-ready; `.env.example`; no secrets in the frontend
