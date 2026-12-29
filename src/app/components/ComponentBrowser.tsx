@@ -95,7 +95,7 @@ export function ComponentBrowser() {
                     onClick={() => toggleCompare(c.slug)}
                     aria-pressed={compare.includes(c.slug)}
                     aria-label={`Add ${c.name} to comparison`}
-                    className={`relative z-10 rounded-lg p-1.5 ${compare.includes(c.slug) ? "text-cyan-ohm" : "text-muted hover:text-ink"}`}
+                    className={`relative z-10 rounded-lg p-2.5 sm:p-1.5 ${compare.includes(c.slug) ? "text-cyan-ohm" : "text-muted hover:text-ink"}`}
                   >
                     <Scale className="h-4 w-4" />
                   </button>
@@ -103,7 +103,7 @@ export function ComponentBrowser() {
                     onClick={() => toggleSavedComponent(c.slug)}
                     aria-pressed={saved}
                     aria-label={saved ? `Remove ${c.name} from saved` : `Save ${c.name}`}
-                    className={`relative z-10 rounded-lg p-1.5 ${saved ? "text-emerald-ohm" : "text-muted hover:text-ink"}`}
+                    className={`relative z-10 rounded-lg p-2.5 sm:p-1.5 ${saved ? "text-emerald-ohm" : "text-muted hover:text-ink"}`}
                   >
                     {saved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
                   </button>
