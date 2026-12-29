@@ -40,7 +40,7 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - ⏳ Buying: no kit is on sale yet, so no price or buy button is shown. To sell one, add `offer: { seller, priceInr, url }` to it in `src/data/kits.ts`; the link can be a payment page or a partner's product page
 
 ## Services and workshops
-- ✅ `/services`: six services and the idea-to-product journey (`src/data/services.ts`)
+- ✅ `/services`: six services and the problem-to-solution journey (`src/data/services.ts`)
 - ✅ `/workshops`: upcoming school and college workshops (`src/data/workshops.ts`)
 - ⏳ Workshop dates: none are confirmed, so the page says "Dates to be announced". Add a confirmed `{ date, place }` to `sessions`
 - ⏳ Enquiries: set `whatsapp` or `email` in `src/data/contact.ts` to turn on the enquiry buttons. Until then the site says enquiries open soon

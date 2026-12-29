@@ -148,7 +148,7 @@ export default function Home() {
       </Section>
 
       <Section className="slab">
-        <SectionTitle title="Your idea, taken to a finished product" description="Get help with a college project or a new device: the whole journey, or one step of it." />
+        <SectionTitle title="From a real problem to a working solution" description="Get help with a college project or a new device: the whole journey, or one step of it." />
         <div className="mt-10">
           <JourneyTrack />
         </div>

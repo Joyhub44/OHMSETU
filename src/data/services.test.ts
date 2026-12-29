@@ -7,9 +7,9 @@ import { GAMES } from "@/lib/games/catalog";
 import { siteSearch } from "@/lib/search";
 
 describe("services and workshops", () => {
-  it("only links the journey to services that exist", () => {
-    const ids = SERVICES.map((s) => s.id);
-    for (const step of JOURNEY) if (step.service) expect(ids).toContain(step.service);
+  it("only links the journey to pages and services that exist", () => {
+    const pages = ["/learn", "/kits", "/lab", ...SERVICES.map((s) => `/services#${s.id}`)];
+    for (const step of JOURNEY) for (const l of step.links) expect(pages).toContain(l.href);
   });
   it("links workshops to real pages and gives sessions valid dates", () => {
     const pages = ["/lab", ...PROJECTS.map((p) => `/projects/${p.slug}`), ...GAMES.map((g) => `/play/${g.id}`)];
