@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { KIT_IMAGE_ALT } from "@/components/kits/KitImage";
 import { getComponent } from "./components";
 import { KITS, kitItems, kitPartsList } from "./kits";
 import { ALL_LESSONS, LEARNING_PATHS } from "./lessons";
@@ -45,6 +47,13 @@ describe("kits", () => {
       if (!k.offer) continue;
       expect(k.offer.priceInr).toBeGreaterThan(0);
       expect(k.offer.url).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("has a picture and a description of it for every kit", () => {
+    for (const k of KITS) {
+      expect(existsSync(`public/kits/${k.slug}.webp`), k.slug).toBe(true);
+      expect(KIT_IMAGE_ALT[k.slug], k.slug).toContain(k.name);
     }
   });
 
