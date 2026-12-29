@@ -6,6 +6,7 @@ import { KITS, getKit, kitPartsList, kitPath } from "@/data/kits";
 import { getProject } from "@/data/projects";
 import { CopyPartsList } from "@/components/kits/CopyPartsList";
 import { KitLevel, KitPrice } from "@/components/kits/KitCards";
+import { KIT_IMAGE_NOTE, KitImage } from "@/components/kits/KitImage";
 import { Container } from "@/components/ui/primitives";
 
 export function generateStaticParams() {
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const k = getKit(slug);
-  return k ? { title: k.name, description: k.summary } : {};
+  return k ? { title: k.name, description: k.summary, openGraph: { images: [`/kits/${k.slug}.webp`] } } : {};
 }
 
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="font-display text-2xl font-semibold text-heading">{children}</h2>;
@@ -31,11 +32,17 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
   return (
     <article>
       <section className="border-b border-line bg-navy-850">
-        <Container className="py-12">
+        <Container className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+          <div>
           <nav className="text-sm text-muted" aria-label="Breadcrumb"><Link href="/kits" className="link">All kits</Link></nav>
           <div className="mt-5"><KitLevel kit={kit} /></div>
           <h1 className="font-display mt-3 max-w-4xl text-4xl font-semibold leading-[1.08] text-heading sm:text-5xl">{kit.name}</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted">{kit.summary}</p>
+          </div>
+          <figure>
+            <KitImage kit={kit} sizes="(min-width: 1024px) 600px, 100vw" preload className="rounded-xl border border-line" />
+            <figcaption className="mt-2 text-xs text-muted">{KIT_IMAGE_NOTE}</figcaption>
+          </figure>
         </Container>
       </section>
 
