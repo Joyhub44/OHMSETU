@@ -354,7 +354,7 @@ export function Workbench() {
               key={t.key}
               onClick={() => { setTool(t.key); setPending([]); }}
               aria-pressed={tool === t.key}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${tool === t.key ? "bg-cyan-ohm text-on-accent" : "text-muted hover:bg-navy-800 hover:text-ink"}`}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium sm:py-1.5 sm:text-xs ${tool === t.key ? "bg-cyan-ohm text-on-accent" : "text-muted hover:bg-navy-800 hover:text-ink"}`}
             >
               {t.key === "select" ? <MousePointer2 className="h-3.5 w-3.5" aria-hidden /> : t.key === "wire" ? <Cable className="h-3.5 w-3.5" aria-hidden /> : null}
               {t.label}
@@ -368,6 +368,7 @@ export function Workbench() {
             : currentTool.hint}
         </p>
 
+        <p className="px-1 text-xs text-muted md:hidden">Swipe the board sideways to see all 30 columns.</p>
         <div className="overflow-x-auto rounded-2xl border border-line bg-navy-900 p-2">
           <BreadboardView
             parts={doc.parts}
@@ -385,7 +386,7 @@ export function Workbench() {
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-          <span className="font-mono text-muted">{hoverInfo ?? "Hover a hole to see its strip and voltage."}</span>
+          <span className="font-mono text-muted">{hoverInfo ?? "Point at or tap a hole to see its strip and voltage."}</span>
           <ModeBadge mode="simulated" />
         </div>
 
@@ -425,7 +426,7 @@ export function Workbench() {
         <Instrument title="Digital multimeter">
           <div className="mb-2 flex gap-1">
             {(["V", "A"] as const).map((m) => (
-              <button key={m} onClick={() => setMeterMode(m)} aria-pressed={meterMode === m} className={`flex-1 rounded-md py-1 text-xs font-bold ${meterMode === m ? "bg-cyan-ohm text-on-accent" : "bg-navy-800 text-muted"}`}>
+              <button key={m} onClick={() => setMeterMode(m)} aria-pressed={meterMode === m} className={`flex-1 rounded-md py-2.5 sm:py-1 text-xs font-bold ${meterMode === m ? "bg-cyan-ohm text-on-accent" : "bg-navy-800 text-muted"}`}>
                 {m === "V" ? "V DC (probes)" : "A DC (selected part)"}
               </button>
             ))}

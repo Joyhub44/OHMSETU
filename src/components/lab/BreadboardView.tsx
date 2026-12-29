@@ -110,8 +110,11 @@ export function BreadboardView({
           const isPending = pending.includes(hole);
           const isHover = hoverHole === hole;
           return (
-            <rect
-              key={hole}
+            <g key={hole} onClick={() => onHoleClick(hole)} onMouseEnter={() => onHoleHover(hole)} style={{ cursor: "crosshair" }}>
+              <title>{hole}</title>
+              {/* Larger invisible target, so holes are easy to tap on a phone */}
+              <rect x={x - 11} y={y - 11} width="22" height="22" fill="transparent" />
+              <rect
               x={x - 5}
               y={y - 5}
               width="10"
@@ -120,12 +123,8 @@ export function BreadboardView({
               fill={isPending ? "#22d3ee" : occupied.has(hole) ? "#2b2a26" : "#4a473f"}
               stroke={isHover ? "#22d3ee" : "none"}
               strokeWidth="2"
-              onClick={() => onHoleClick(hole)}
-              onMouseEnter={() => onHoleHover(hole)}
-              style={{ cursor: "crosshair" }}
-            >
-              <title>{hole}</title>
-            </rect>
+              />
+            </g>
           );
         }),
       )}

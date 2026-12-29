@@ -187,7 +187,8 @@ test("the glossary filters as you type", async ({ page }) => {
   await expect(page.locator("#adc")).toHaveCount(0);
 });
 
-test("no page scrolls sideways", async ({ page }) => {
+test("no page scrolls sideways", async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
   for (const path of PAGES) {
     await page.goto(path);
     const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

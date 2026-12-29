@@ -28,7 +28,7 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
           <label htmlFor="search-q" className="sr-only">
             Search
           </label>
-          <input id="search-q" name="q" defaultValue={q} placeholder="Try: LED, 555, voltage divider, ESP32" className="flex-1 rounded-xl border border-line bg-navy-950 px-4 py-2.5 text-ink focus:border-cyan-ohm focus:outline-none" />
+          <input id="search-q" name="q" defaultValue={q} placeholder="Try: LED, 555, voltage divider, ESP32" className="min-w-0 flex-1 rounded-xl border border-line bg-navy-950 px-4 py-2.5 text-ink focus:border-cyan-ohm focus:outline-none" />
           <button type="submit" className="inline-flex items-center gap-2 rounded-xl btn-primary px-4 py-2.5 text-sm font-semibold">
             <Search className="h-4 w-4" /> Search
           </button>

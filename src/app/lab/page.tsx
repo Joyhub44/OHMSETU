@@ -15,7 +15,7 @@ export default function LabPage() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-display text-3xl font-semibold text-heading sm:text-4xl">Virtual Lab</h1>
-            <p className="text-muted">Choose a part, click two holes to place it, then join it up with wires. New here? Load an example first.</p>
+            <p className="text-muted">Choose a part, pick two holes to place it, then join it up with wires. New here? Load an example first.</p>
           </div>
           <details className="max-w-xl text-sm text-muted">
             <summary className="cursor-pointer text-cyan-ohm">How the simulation works</summary>
