@@ -1,5 +1,7 @@
 /** Pure progress model: XP, levels, streaks and achievements (no React, unit-testable). */
 
+import { mergeTown, type TownSave } from "@/lib/roshanpur/town";
+
 export interface ActivityItem {
   at: string; // ISO timestamp
   label: string;
@@ -21,6 +23,8 @@ export interface ProgressState {
   activity: ActivityItem[];
   /** Keys of one-time XP awards already granted (prevents farming the same lesson/challenge) */
   awarded: string[];
+  /** Repairs made in the Roshanpur story game */
+  roshanpur?: TownSave;
 }
 
 export const emptyProgress = (): ProgressState => ({
@@ -137,5 +141,6 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
     streak,
     activity,
     awarded: union(a.awarded, b.awarded),
+    roshanpur: mergeTown(a.roshanpur, b.roshanpur),
   };
 }

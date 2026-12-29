@@ -27,6 +27,8 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - 🟡 No inductors, MOSFETs, op-amps or ICs on the breadboard yet; AC analysis and microcontroller simulation ⏳
 
 ## OHMSETU Play
+- ✅ Roshanpur, a story game: town map, Home Street (5 repairs), Market Lane (3 repairs), notebook, faults that return after 1, 3, 7 and 21 days, progress saved with the learner’s account
+- ⏳ Roshanpur: Market Lane blackout, School Road, Clock Tower and Smart Farm
 - ✅ 5 games, 3 difficulties each, scoring, XP, personal bests, achievements, streaks
 - ✅ Daily challenge (same seeded puzzle for everyone, +50 XP once per day)
 - ✅ Global leaderboard when Supabase is configured (scores are client-reported and labelled unverified)
@@ -65,5 +67,5 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 
 ## Engineering
 - ✅ Supabase migration with RLS on every table (verified on PostgreSQL 16)
-- ✅ 70 unit tests, 68 Playwright checks (desktop + mobile), lint, typecheck, production build
+- ✅ 144 unit tests, 92 Playwright checks (desktop + mobile), lint, typecheck, production build
 - ✅ Vercel-ready; `.env.example`; no secrets in the frontend

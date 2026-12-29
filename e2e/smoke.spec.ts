@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { KITS } from "../src/data/kits";
 import { LEARN_NAV, MAIN_NAV, MORE_NAV } from "../src/lib/nav";
 
-const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/services", "/workshops", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/play/roshanpur", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/services", "/workshops", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
 
 test.describe("every main page renders without errors", () => {
   for (const path of PAGES) {
@@ -203,4 +203,21 @@ test("every service and workshop has an enquiry button that starts an email", as
   await page.goto("/workshops");
   await expect(page.getByRole("link", { name: /Invite us to your/ })).toHaveCount(2);
   await expect(page.locator("footer").getByRole("link", { name: "ohmsetu.in@gmail.com" })).toBeVisible();
+});
+
+test("Roshanpur: the doorbell can be repaired and stays repaired", async ({ page }) => {
+  await page.goto("/play/roshanpur");
+  await page.getByRole("button", { name: /The silent doorbell/ }).click();
+  await page.getByRole("button", { name: "Stay silent" }).click();
+  const meter = page.locator(".rosh output");
+  await page.getByRole("button", { name: "E", exact: true }).click();
+  await expect(meter).toHaveText("9.0 V");
+  await page.getByRole("button", { name: "F", exact: true }).click();
+  await expect(meter).toHaveText("0.0 V");
+  await page.getByRole("button", { name: "New wire 3" }).click();
+  await page.getByRole("button", { name: "Press the bell" }).click();
+  await expect(page.getByRole("heading", { name: "Fixed!" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: /The silent doorbell.*Fixed/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /The torch that sulks.*Needs repair/ })).toBeEnabled();
 });

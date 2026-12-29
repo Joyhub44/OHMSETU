@@ -44,6 +44,7 @@ export function siteSearch(query: string): SearchHit[] {
     if (matches(q, "service", s.name, s.tagline, s.summary, s.covers.join(" "))) hits.push({ type: "Service", title: s.name, description: s.summary, href: `/services#${s.id}` });
   for (const w of WORKSHOPS)
     if (matches(q, "workshop", w.name, w.audience, w.summary, w.topics.join(" "))) hits.push({ type: "Workshop", title: w.name, description: w.summary, href: `/workshops#${w.id}` });
+  if (matches(q, "roshanpur", "story game", "circuit", "electricity")) hits.push({ type: "Game", title: "Roshanpur", description: "Bring the lights back to a dark town, one working circuit at a time.", href: "/play/roshanpur" });
   for (const g of GAMES) if (matches(q, g.title, g.tagline, g.skill, g.description)) hits.push({ type: "Game", title: g.title, description: g.tagline, href: `/play/${g.id}` });
   for (const t of GLOSSARY)
     if (matches(q, t.term, t.definition)) hits.push({ type: "Glossary", title: t.term, description: t.definition, href: `/knowledge#${t.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });

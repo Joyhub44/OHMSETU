@@ -29,6 +29,14 @@ export function PlayHub() {
 
   return (
     <div className="space-y-8">
+      <div className="slab flex flex-col gap-5 rounded-lg p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="text-sm">Story game</p>
+          <h2 className="font-display mt-1 text-4xl font-semibold text-heading">Roshanpur</h2>
+          <p className="mt-1 max-w-xl text-muted">A storm has put out every light in town, and you are the new engineer. Predict, repair and switch each place back on.</p>
+        </div>
+        <ButtonLink href="/play/roshanpur" className="shrink-0">{Object.keys(progress.roshanpur?.repairs ?? {}).length ? "Continue the story" : "Start the story"}</ButtonLink>
+      </div>
       {daily && (
         <div className="slab flex flex-col gap-5 rounded-lg p-6 sm:p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>

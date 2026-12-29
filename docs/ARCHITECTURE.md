@@ -11,12 +11,14 @@ src/
     labs/              Per-component interactive labs and lesson widgets
     lab/               Virtual Lab breadboard and workbench
     games/             OHMSETU Play game screens
+    roshanpur/         Roshanpur story game screens (no Next.js imports)
     home/, mentor/     Homepage widgets, safe Markdown renderer
   data/                Typed content: components, lessons, projects, knowledge
   lib/
     sim/               Circuit solver and device models
     lab/               Breadboard → netlist, presets, storage, share links
     games/             Pure game logic (seeded RNG, puzzles, scoring)
+    roshanpur/         Roshanpur missions, circuit engine (on the MNA solver) and town progress
     progress/          XP, levels, streaks, achievements (pure, testable)
     mentor/            Prompt building, request schema, rate limiter
     supabase/          Browser client (anon key only)

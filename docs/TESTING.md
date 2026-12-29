@@ -11,6 +11,7 @@ npm test
 * **Circuit solver**: Ohm's law, dividers, LED and diode operating points against hand calculations, zener regulation, BJT saturation, capacitor charging against the analytic RC curve, shorted-source and singular-matrix detection.
 * **Breadboard**: strip/rail connectivity, netlist generation, presets, import validation.
 * **Games**: every Circuit Rescue fault converges and is distinguishable from every other fault by the available probes; resistance puzzles are always solvable within 1%; logic puzzles reproduce non-constant tables; colour-code questions decode to the right answer; daily challenge is deterministic.
+* **Roshanpur**: every mission starts broken, can be solved, and stays solvable with new numbers; the on-screen sums agree with the solver; faults return on schedule; progress from two devices merges.
 * **Resistor maths**, **mentor request validation, rate limiting and prompt grounding**, **site search**.
 * **Hardware updates**: every entry has a valid date, an https source and working component links.
 * **Services and workshops**: working links, valid session dates, and enquiry links only when contact details are set.
