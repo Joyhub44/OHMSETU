@@ -62,12 +62,38 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** The journey from a first idea to a finished product, in order. */
-export const JOURNEY: Array<{ title: string; description: string; service?: ServiceId }> = [
-  { title: "Idea", description: "Agree what it must do.", service: "ideation" },
-  { title: "Circuit", description: "Choose parts and draw the schematic.", service: "circuit-design" },
-  { title: "PCB", description: "Lay out the board.", service: "pcb-design" },
-  { title: "Body", description: "Model and print the enclosure.", service: "3d-printing" },
-  { title: "Software", description: "Write the firmware and app.", service: "software" },
-  { title: "Final product", description: "Put it together and test it as one." },
+/**
+ * The journey from a real problem to a working solution, in Joy's order.
+ * `links` show where our services, lessons and kits come in.
+ */
+export interface JourneyStep {
+  title: string;
+  description: string;
+  links: Array<{ href: string; label: string }>;
+}
+
+export const JOURNEY: JourneyStep[] = [
+  { title: "Problem", description: "Start with a real need: who has it, and what goes wrong today.", links: [] },
+  { title: "Research", description: "Study what already exists, and set the limits: cost, size and power.", links: [] },
+  { title: "Ideation", description: "List different ways to solve it, then pick the one to build.", links: [{ href: "/services#ideation", label: "Help with ideas" }] },
+  {
+    title: "Creativity",
+    description: "Turn the idea into a design you can build.",
+    links: [
+      { href: "/services#circuit-design", label: "Circuit" },
+      { href: "/services#pcb-design", label: "PCB" },
+      { href: "/services#3d-printing", label: "3D design" },
+      { href: "/services#software", label: "Software" },
+    ],
+  },
+  {
+    title: "Knowledge and kits",
+    description: "Learn the skills it needs and get the parts together.",
+    links: [
+      { href: "/learn", label: "Lessons" },
+      { href: "/kits", label: "Kits" },
+      { href: "/lab", label: "Virtual Lab" },
+    ],
+  },
+  { title: "Solution", description: "Build it, test it and improve it until it solves the problem.", links: [] },
 ];

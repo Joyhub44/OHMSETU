@@ -8,7 +8,7 @@ import { ButtonLink, Container } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Student projects, ideation, circuit and PCB design, 3D design and printing, and software: OHMSETU helps you go from idea to final product.",
+  description: "Student projects, ideation, circuit and PCB design, 3D design and printing, and software: OHMSETU helps you go from a problem to a finished product.",
 };
 
 export default function ServicesPage() {
@@ -17,9 +17,9 @@ export default function ServicesPage() {
     <>
       <section className="slab">
         <Container className="py-12 sm:py-16">
-          <h1 className="font-display max-w-3xl text-4xl font-semibold leading-[1.05] text-heading sm:text-6xl">From first idea to final product</h1>
-          <p className="mt-4 max-w-2xl text-lg">Bring a rough idea, a college project or a half-finished board. Take the whole journey with us, or only the step you need.</p>
-          <h2 className="sr-only">How an idea becomes a product</h2>
+          <h1 className="font-display max-w-3xl text-4xl font-semibold leading-[1.05] text-heading sm:text-6xl">From a real problem to a working solution</h1>
+          <p className="mt-4 max-w-2xl text-lg">Bring a problem, a rough idea, a college project or a half-finished board. Take the whole journey with us, or only the step you need.</p>
+          <h2 className="sr-only">How a problem becomes a solution</h2>
           <div className="mt-12">
             <JourneyTrack />
           </div>
