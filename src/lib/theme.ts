@@ -3,7 +3,7 @@ export type Theme = "dark" | "light";
 export const THEME_STORAGE_KEY = "ohmsetu:theme";
 
 /** Browser-chrome colours for each theme (meta theme-color). */
-export const THEME_COLORS: Record<Theme, string> = { dark: "#050a18", light: "#f5f8ff" };
+export const THEME_COLORS: Record<Theme, string> = { dark: "#0b1424", light: "#ffffff" };
 
 /**
  * Runs before first paint (inlined in <head>) so the page never flashes the

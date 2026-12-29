@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { KITS } from "../src/data/kits";
+import { LEARN_NAV, MAIN_NAV, MORE_NAV } from "../src/lib/nav";
 
-const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/services", "/workshops", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
 
 test.describe("every main page renders without errors", () => {
   for (const path of PAGES) {
@@ -24,9 +25,9 @@ test("unknown pages return 404", async ({ page }) => {
 
 test("hero circuit is solved live", async ({ page }) => {
   await page.goto("/");
-  const current = page.getByText("LED current").locator("..").locator("p").nth(1);
+  const current = page.getByText("LED current").locator("..").locator("dd");
   const before = await current.textContent();
-  await page.getByLabel("Resistor value").fill("900");
+  await page.getByLabel("Resistor value").fill("20");
   await expect(current).not.toHaveText(before ?? "");
 });
 
@@ -37,7 +38,7 @@ test("search finds the NE555", async ({ page }) => {
 
 test("Virtual Lab example circuit simulates and lights the LED", async ({ page }) => {
   await page.goto("/lab?preset=led-basic");
-  await expect(page.getByText(/Simulated · MNA circuit solver/).first()).toBeVisible();
+  await expect(page.getByText("Simulated", { exact: true }).first()).toBeVisible();
 });
 
 test("Logic Gate Challenge can be played to completion", async ({ page, isMobile }) => {
@@ -99,5 +100,97 @@ test("kits without an offer show no price and no buy button", async ({ page }) =
     await expect(page.getByText("Not on sale yet")).toBeVisible();
     await expect(page.getByRole("link", { name: /buy this kit/i })).toHaveCount(0);
     await expect(page.locator("article")).not.toContainText("₹");
+  }
+});
+
+test("the More menu opens, closes with Escape and reaches its pages", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones use the full mobile menu");
+  await page.goto("/");
+  const more = page.getByRole("button", { name: "More" });
+  await more.click();
+  const link = page.locator("#more-nav").getByRole("link", { name: "Hardware updates" });
+  await expect(link).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(link).toHaveCount(0);
+  await more.click();
+  await link.click();
+  await expect(page).toHaveURL(/\/updates$/);
+  await expect(page.locator("#more-nav")).toHaveCount(0);
+});
+
+test("the top bar fits on a 1280 px screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop layout only");
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+  const nav = await page.getByRole("navigation", { name: "Main" }).evaluate((n) => [n.scrollWidth, n.clientWidth]);
+  expect(nav[0]).toBeLessThanOrEqual(nav[1]);
+});
+
+test("search opens with a key and shows results while typing", async ({ page, isMobile }) => {
+  await page.goto("/learn");
+  if (isMobile) await page.getByRole("button", { name: "Search OHMSETU" }).click();
+  else {
+    // The shortcut works once the page is interactive.
+    await expect(async () => {
+      await page.keyboard.press("Control+k");
+      await expect(page.getByRole("dialog", { name: "Search OHMSETU" })).toBeVisible({ timeout: 500 });
+    }).toPass();
+  }
+  const dialog = page.getByRole("dialog", { name: "Search OHMSETU" });
+  await dialog.getByRole("textbox").fill("555");
+  const hit = dialog.getByRole("link", { name: /NE555 timer/ }).first();
+  await expect(hit).toBeVisible();
+  await hit.click();
+  await expect(page).toHaveURL(/\/components\/ne555$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("the homepage guide sends each visitor to matching pages", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "I have an idea for a product" }).click();
+  await page.locator("#goal-steps").getByRole("link", { name: /Circuit and PCB/ }).click();
+  await expect(page).toHaveURL(/\/services#pcb-design$/);
+});
+
+test("the phone menu reaches every section and closes after a choice", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile" });
+  for (const { href } of [...LEARN_NAV, ...MAIN_NAV, ...MORE_NAV]) await expect(menu.locator(`a[href="${href}"]`)).toHaveCount(1);
+  await menu.getByRole("link", { name: /^Kits/ }).click();
+  await expect(page).toHaveURL(/\/kits$/);
+  await expect(menu).toHaveCount(0);
+});
+
+test("projects can be filtered to those with a simulation", async ({ page }) => {
+  await page.goto("/projects");
+  const cards = page.locator("[data-project]");
+  const all = await cards.count();
+  await page.getByLabel("Can be simulated first").check();
+  const some = await cards.count();
+  expect(some).toBeGreaterThan(0);
+  expect(some).toBeLessThan(all);
+});
+
+test("the kit finder answers with a kit", async ({ page }) => {
+  await page.goto("/kits");
+  await page.getByLabel("I use op-amps, regulators and an ESP32").check();
+  await expect(page.getByRole("link", { name: "See what is inside" })).toHaveAttribute("href", "/kits/advanced");
+});
+
+test("the glossary filters as you type", async ({ page }) => {
+  await page.goto("/knowledge");
+  await page.getByLabel("Filter the glossary").fill("pwm");
+  await expect(page.locator("#pwm")).toBeVisible();
+  await expect(page.locator("#adc")).toHaveCount(0);
+});
+
+test("no page scrolls sideways", async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(scroll, path).toBeLessThanOrEqual(client);
   }
 });

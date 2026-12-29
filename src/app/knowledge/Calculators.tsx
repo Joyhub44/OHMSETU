@@ -14,7 +14,7 @@ function Field({ label, value, onChange, unit, hint }: { label: string; value: s
         <input value={value} onChange={(e) => onChange(e.target.value)} className={`w-full bg-transparent px-3 py-2 font-mono ${ok ? "text-ink" : "text-danger"}`} inputMode="decimal" aria-invalid={!ok} />
         <span className="pr-3 text-muted">{unit}</span>
       </div>
-      {hint && <span className="mt-0.5 block text-[11px] text-muted/80">{hint}</span>}
+      {hint && <span className="mt-0.5 block text-xs text-muted/80">{hint}</span>}
     </label>
   );
 }

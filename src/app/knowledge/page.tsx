@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import { Container, PageHeader, SectionTitle } from "@/components/ui/primitives";
-import { GLOSSARY, SAFETY_RULES, SI_PREFIXES } from "@/data/knowledge";
+import { SAFETY_RULES, SI_PREFIXES } from "@/data/knowledge";
 import { BAND_COLORS, E12, E24 } from "@/lib/resistor";
 import { Calculators } from "./Calculators";
+import { Glossary } from "./Glossary";
 
 export const metadata: Metadata = {
-  title: "Knowledge Hub",
+  title: "Calculators and glossary",
   description: "Electronics calculators, reference tables, glossary and safety guide.",
 };
 
 export default function KnowledgePage() {
   return (
     <>
-      <PageHeader eyebrow="Knowledge Hub" title="Calculators, references and a glossary" description="Quick tools and trustworthy references for everyday electronics work. Every calculator shows its formula." />
+      <PageHeader title="Calculators, tables and glossary" description="Quick answers while you work. Every calculator shows the formula it uses.">
+        <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2">
+          {[["calculators", "Calculators"], ["reference", "Colour code and values"], ["safety", "Safety"], ["glossary", "Glossary"]].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="link">{label}</a>
+          ))}
+        </nav>
+      </PageHeader>
       <Container className="space-y-16 py-10">
         <section id="calculators">
-          <SectionTitle eyebrow="Calculators" title="Design calculators" />
+          <SectionTitle title="Calculators" />
           <div className="mt-6">
             <Calculators />
           </div>
@@ -88,22 +94,8 @@ export default function KnowledgePage() {
         </section>
 
         <section id="glossary">
-          <SectionTitle eyebrow="Glossary" title="Key terms" />
-          <dl className="mt-6 grid gap-4 md:grid-cols-2">
-            {GLOSSARY.map((g) => (
-              <div key={g.term} id={g.term.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="card p-4">
-                <dt className="font-semibold text-heading">{g.term}</dt>
-                <dd className="mt-1 text-sm text-muted">
-                  {g.definition}{" "}
-                  {g.link && (
-                    <Link href={g.link} className="text-cyan-ohm hover:underline">
-                      Learn more
-                    </Link>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <SectionTitle title="Glossary" />
+          <Glossary />
         </section>
       </Container>
     </>

@@ -45,7 +45,7 @@ export function Leaderboard({ gameId, refresh = 0 }: { gameId: string; refresh?:
         </ol>
       )}
       {supabaseConfigured && !user && <p className="mt-3 text-xs text-muted">Sign in to post your scores.</p>}
-      {supabaseConfigured && <p className="mt-3 text-[11px] text-muted/70">Scores are reported by players&apos; browsers and are not independently verified.</p>}
+      {supabaseConfigured && <p className="mt-3 text-xs text-muted/70">Scores are reported by players&apos; browsers and are not independently verified.</p>}
     </div>
   );
 }

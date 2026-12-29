@@ -11,9 +11,8 @@ export default function PlayPage() {
   return (
     <>
       <PageHeader
-        eyebrow="OHMSETU Play"
-        title={<>Play to <span className="text-gradient">master</span> electronics</>}
-        description="Five games, each built around a real engineering skill. Earn XP, beat your personal bests, keep your streak alive and take on a new daily challenge every day."
+        title="Games that train real skills"
+        description="Find faults, hit target values, solve logic and read colour codes. There is a new daily challenge every day."
       />
       <Container className="py-10">
         <PlayHub />

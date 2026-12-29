@@ -13,7 +13,6 @@ export default function UpdatesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Hardware updates"
         title="New boards, chips and sensors"
         description="What has just launched and what is on the way, in plain language. Every entry is dated and links to its source."
       >

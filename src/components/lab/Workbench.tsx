@@ -314,7 +314,7 @@ export function Workbench() {
             value={doc.name}
             onChange={(e) => setDoc((d) => ({ ...d, name: e.target.value.slice(0, 80) }))}
             aria-label="Circuit name"
-            className="min-w-0 flex-1 rounded-lg border border-line bg-navy-950 px-3 py-1.5 text-sm"
+            className="min-w-48 flex-1 rounded-lg border border-line bg-navy-950 px-3 py-1.5 text-sm"
           />
           <select
             aria-label="Load an example circuit"
@@ -332,18 +332,18 @@ export function Workbench() {
             }}
             className="rounded-lg border border-line bg-navy-950 px-2 py-1.5 text-sm"
           >
-            <option value="">Examples…</option>
+            <option value="">Load an example…</option>
             {Object.entries(PRESETS).map(([k, p]) => (
               <option key={k} value={k}>{p.title}</option>
             ))}
           </select>
-          <IconBtn onClick={save} label="Save"><Save className="h-4 w-4" /></IconBtn>
-          <IconBtn onClick={openLibrary} label="My circuits"><FolderOpen className="h-4 w-4" /></IconBtn>
-          <IconBtn onClick={exportJson} label="Export JSON"><Download className="h-4 w-4" /></IconBtn>
-          <IconBtn onClick={() => fileRef.current?.click()} label="Import JSON"><Upload className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={save} label="Save" text="Save"><Save className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={openLibrary} label="My circuits" text="My circuits"><FolderOpen className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={exportJson} label="Download circuit file"><Download className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={() => fileRef.current?.click()} label="Open circuit file"><Upload className="h-4 w-4" /></IconBtn>
           <IconBtn onClick={() => setShowSpice((s) => !s)} label="SPICE netlist"><FileCode2 className="h-4 w-4" /></IconBtn>
-          <IconBtn onClick={share} label="Copy share link"><Share2 className="h-4 w-4" /></IconBtn>
-          <IconBtn onClick={() => { setDoc(emptyDoc()); setSelectedId(null); setSavedId(undefined); setRunning(false); }} label="New empty board"><Trash2 className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={share} label="Copy share link" text="Share"><Share2 className="h-4 w-4" /></IconBtn>
+          <IconBtn onClick={() => { setDoc(emptyDoc()); setSelectedId(null); setSavedId(undefined); setRunning(false); }} label="New empty board" text="Clear board"><Trash2 className="h-4 w-4" /></IconBtn>
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
         </div>
 
@@ -541,7 +541,7 @@ export function Workbench() {
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="My circuits">
           <div className="card w-full max-w-lg p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">My circuits</h2>
+              <h2 className="font-display text-lg font-semibold text-heading">My circuits</h2>
               <button onClick={() => setShowLibrary(false)} aria-label="Close"><X className="h-5 w-5 text-muted" /></button>
             </div>
             {library.length === 0 ? (
@@ -569,10 +569,11 @@ export function Workbench() {
   );
 }
 
-function IconBtn({ onClick, label, children }: { onClick: () => void; label: string; children: React.ReactNode }) {
+function IconBtn({ onClick, label, text, children }: { onClick: () => void; label: string; text?: string; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} title={label} aria-label={label} className="rounded-lg border border-line bg-navy-950 p-2 text-muted hover:border-cyan-ohm/50 hover:text-cyan-ohm">
+    <button onClick={onClick} title={label} aria-label={label} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-navy-950 px-2.5 text-sm text-ink hover:border-cyan-ohm hover:text-cyan-ohm">
       {children}
+      {text}
     </button>
   );
 }
@@ -580,7 +581,7 @@ function IconBtn({ onClick, label, children }: { onClick: () => void; label: str
 function Instrument({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="card p-4">
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted">{title}</h2>
+      <h2 className="mb-3 text-xs font-semibold text-muted">{title}</h2>
       {children}
     </section>
   );

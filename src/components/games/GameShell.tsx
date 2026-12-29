@@ -82,7 +82,7 @@ export function GameShell({ gameId, daily }: { gameId: string; daily: boolean })
 
         {phase === "setup" && (
           <div className="card p-6">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-heading">How to play</h2>
+            <h2 className="font-display text-xl font-semibold text-heading">How to play</h2>
             <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-muted">
               {game.howToPlay.map((h) => (
                 <li key={h}>{h}</li>
@@ -119,8 +119,8 @@ export function GameShell({ gameId, daily }: { gameId: string; daily: boolean })
         {phase === "done" && result && (
           <div className="card p-6 text-center" role="status">
             <Trophy className="mx-auto h-10 w-10 text-saffron" aria-hidden />
-            <p className="mt-3 text-sm uppercase tracking-widest text-muted">Final score</p>
-            <p className="font-[family-name:var(--font-display)] text-5xl font-bold text-heading">{result.score}</p>
+            <p className="mt-3 text-sm text-muted">Final score</p>
+            <p className="font-display text-5xl font-bold text-heading">{result.score}</p>
             <p className="mt-2 text-sm text-muted">{result.summary}</p>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               {result.newBest && <Badge tone="emerald">New personal best!</Badge>}
@@ -142,7 +142,7 @@ export function GameShell({ gameId, daily }: { gameId: string; daily: boolean })
 
       <aside className="space-y-4">
         <div className="card p-5">
-          <p className="text-xs uppercase tracking-widest text-cyan-ohm">Skill trained</p>
+          <p className="text-xs text-cyan-ohm">Skill trained</p>
           <p className="mt-1 text-sm text-ink">{game.skill}</p>
           <p className="mt-3 text-sm text-muted">{game.description}</p>
         </div>

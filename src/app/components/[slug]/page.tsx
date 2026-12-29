@@ -43,11 +43,11 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   return (
     <article>
-      <section className="border-b border-line/60 bg-circuit">
+      <section className="border-b border-line bg-navy-850">
         <Container className="py-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-muted">
-            <Link href="/components" className="hover:text-cyan-ohm">Component Universe</Link> /{" "}
-            <Link href={`/components?category=${c.category}`} className="hover:text-cyan-ohm">{CATEGORIES[c.category].label}</Link>
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <Link href="/components" className="link">Components</Link> /{" "}
+            <Link href={`/components?category=${c.category}`} className="link">{CATEGORIES[c.category].label}</Link>
           </nav>
           <div className="mt-4 grid items-center gap-8 lg:grid-cols-[1fr_320px]">
             <div>
@@ -56,14 +56,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 <Badge tone={c.level === "Beginner" ? "emerald" : "cyan"}>{c.level}</Badge>
                 {c.partNumber && <Badge tone="muted">{c.partNumber}</Badge>}
               </div>
-              <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-heading sm:text-5xl">{c.name}</h1>
-              <p className="mt-2 text-lg text-cyan-bright">{c.tagline}</p>
+              <h1 className="font-display mt-3 max-w-4xl text-4xl font-semibold leading-[1.08] text-heading sm:text-5xl">{c.name}</h1>
+              <p className="mt-2 text-lg text-ink">{c.tagline}</p>
               <p className="mt-4 max-w-2xl text-muted">{c.summary}</p>
               <ComponentActions slug={c.slug} name={c.name} />
             </div>
             <div className="card flex flex-col items-center p-6">
               <SchematicSymbol kind={c.symbol} className="h-28 w-56 text-cyan-ohm" />
-              <p className="mt-2 text-xs uppercase tracking-widest text-muted">Schematic symbol</p>
+              <p className="mt-2 text-xs text-muted">Schematic symbol</p>
             </div>
           </div>
         </Container>
@@ -96,14 +96,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <section id="lab" aria-labelledby="lab-title">
             <div className="flex items-center gap-2">
               <FlaskConical className="h-5 w-5 text-emerald-ohm" aria-hidden />
-              <h2 id="lab-title" className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Interactive component lab</h2>
+              <h2 id="lab-title" className="font-display text-2xl font-semibold text-heading">Interactive component lab</h2>
             </div>
             <p className="mb-4 mt-1 text-sm text-muted">Each panel shows whether its numbers come from the circuit solver, an analytical formula, or an illustrative animation.</p>
             <ComponentLab lab={c.lab} />
           </section>
 
           <section id="package">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Package & pin configuration</h2>
+            <h2 className="font-display text-2xl font-semibold text-heading">Package & pin configuration</h2>
             <p className="mb-4 mt-1 text-sm text-muted">{c.package.description}</p>
             <PackageDiagram component={c} />
           </section>
@@ -118,10 +118,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>
 
           <section id="specs">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Electrical characteristics</h2>
+            <h2 className="font-display text-2xl font-semibold text-heading">Electrical characteristics</h2>
             <div className="mt-4 overflow-x-auto rounded-xl border border-line">
               <table className="w-full min-w-[480px] text-left text-sm">
-                <thead className="bg-navy-850 text-xs uppercase tracking-wider text-muted">
+                <thead className="bg-navy-850 text-xs text-muted">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">Parameter</th>
                     <th className="px-4 py-2.5 font-medium">Value</th>
@@ -154,11 +154,11 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>
 
           <section id="formulas">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Important formulas</h2>
+            <h2 className="font-display text-2xl font-semibold text-heading">Important formulas</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.formulas.map((f) => (
                 <div key={f.name} className="card p-4">
-                  <p className="text-xs uppercase tracking-wider text-muted">{f.name}</p>
+                  <p className="text-xs text-muted">{f.name}</p>
                   <p className="mt-1 font-mono text-lg text-cyan-ohm">{f.expr}</p>
                   <p className="mt-1 text-sm text-muted">{f.explanation}</p>
                 </div>
@@ -168,7 +168,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
           <section id="applications" className="grid gap-4 md:grid-cols-3">
             <div className="card p-5">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">Real-world applications</h2>
+              <h2 className="font-display text-lg font-semibold text-heading">Real-world applications</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted">
                 {c.applications.map((a) => (
                   <li key={a} className="flex gap-2"><ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ohm" aria-hidden />{a}</li>
@@ -176,7 +176,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               </ul>
             </div>
             <div className="card p-5">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">Advantages</h2>
+              <h2 className="font-display text-lg font-semibold text-heading">Advantages</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted">
                 {c.advantages.map((a) => (
                   <li key={a} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-ohm" aria-hidden />{a}</li>
@@ -184,7 +184,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
               </ul>
             </div>
             <div className="card p-5">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-heading">Limitations</h2>
+              <h2 className="font-display text-lg font-semibold text-heading">Limitations</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted">
                 {c.limitations.map((a) => (
                   <li key={a} className="flex gap-2"><XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden />{a}</li>
@@ -194,7 +194,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>
 
           <section id="mistakes">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Common mistakes</h2>
+            <h2 className="font-display text-2xl font-semibold text-heading">Common mistakes</h2>
             <ul className="mt-4 space-y-3">
               {c.mistakes.map((m) => (
                 <li key={m} className="flex gap-3 rounded-xl border border-warn/30 bg-warn/5 p-4 text-sm text-ink">
@@ -206,7 +206,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>
 
           <section id="circuits">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Circuit examples & practical projects</h2>
+            <h2 className="font-display text-2xl font-semibold text-heading">Circuit examples & practical projects</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.circuitExamples.map((ex) => (
                 <div key={ex.title} className="card p-4">
@@ -230,7 +230,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </section>
 
           <section aria-labelledby="related-title">
-            <h2 id="related-title" className="font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">Related components</h2>
+            <h2 id="related-title" className="font-display text-2xl font-semibold text-heading">Related components</h2>
             <div className="mt-4 flex flex-wrap gap-3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/components/${r.slug}`} className="card card-hover flex items-center gap-3 px-4 py-3">

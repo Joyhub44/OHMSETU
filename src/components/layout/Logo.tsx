@@ -42,8 +42,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <span className="flex items-center gap-2.5">
       <LogoMark size={compact ? 30 : 36} />
       <span className="flex flex-col leading-none">
-        <span className="font-[family-name:var(--font-display)] text-lg font-bold tracking-[0.18em] text-gradient">OHMSETU</span>
-        {!compact && <span className="mt-1 text-[9px] tracking-[0.3em] text-muted">LEARN · SIMULATE · BUILD</span>}
+        <span className="font-display text-xl font-semibold text-heading">OHMSETU</span>
+        {!compact && <span className="mt-1 text-xs text-muted">Learn. Simulate. Build.</span>}
       </span>
     </span>
   );

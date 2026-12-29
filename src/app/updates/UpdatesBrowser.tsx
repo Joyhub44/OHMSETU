@@ -23,7 +23,7 @@ export function UpdatesBrowser() {
             type="button"
             aria-pressed={cat === k}
             onClick={() => setCat(k)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${cat === k ? "border-cyan-ohm bg-cyan-ohm/15 text-cyan-ohm" : "border-line text-muted hover:text-ink"}`}
+            className={"filter-btn"}
           >
             {k === "all" ? "All" : UPDATE_CATEGORIES[k]} ({count(k)})
           </button>
@@ -36,7 +36,7 @@ export function UpdatesBrowser() {
       <p className="mt-6 text-sm text-muted" aria-live="polite">
         {list.length} update{list.length === 1 ? "" : "s"}, newest first
       </p>
-      <ul className="mt-3 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-2 divide-y divide-line border-y border-line">
         {list.map((u) => (
           <UpdateCard key={u.id} update={u} />
         ))}

@@ -3,8 +3,8 @@
 Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (labelled as such in the app)
 
 ## Platform
-- ✅ Responsive app shell, navigation (11 sections), mobile menu, skip link, 404 page
-- ✅ Global search (components, lessons, projects, kits, games, glossary, hardware updates)
+- ✅ Responsive app shell, navigation (13 sections, some under "More" on desktop), mobile menu, skip link, 404 page
+- ✅ Global search (components, lessons, projects, kits, services, workshops, games, glossary, hardware updates)
 - ✅ Guest mode with local progress; Supabase email sign-up/sign-in; local→cloud progress merge and sync
 - ✅ Dashboard: profile, level, XP, streak, notifications (daily challenge, streak, next lesson), achievements, saved components, saved circuits, activity
 - ✅ Settings: display name, sign out, progress export/import/reset, language selector (English; Hindi ⏳), plan & subscription (Free beta; paid plans ⏳ and clearly stated)
@@ -36,8 +36,14 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - 🟡 AI project generator (mentor "Project generator" mode; built, switched off with the mentor)
 
 ## Kits
-- ✅ One kit per learning path (4), with contents, purpose of each part, what else is needed, matching projects and a copyable parts list
+- ✅ One kit per learning path (4), with contents, purpose of each part, what else is needed, matching projects, a picture and a copyable parts list
 - ⏳ Buying: no kit is on sale yet, so no price or buy button is shown. To sell one, add `offer: { seller, priceInr, url }` to it in `src/data/kits.ts`; the link can be a payment page or a partner's product page
+
+## Services and workshops
+- ✅ `/services`: six services and the idea-to-product journey (`src/data/services.ts`)
+- ✅ `/workshops`: upcoming school and college workshops (`src/data/workshops.ts`)
+- ⏳ Workshop dates: none are confirmed, so the page says "Dates to be announced". Add a confirmed `{ date, place }` to `sessions`
+- ⏳ Enquiries: set `whatsapp` or `email` in `src/data/contact.ts` to turn on the enquiry buttons. Until then the site says enquiries open soon
 
 ## AI Mentor (built, switched off: shown as "Coming soon" to avoid API cost)
 - Turn on: set `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` and `ANTHROPIC_API_KEY` in Vercel, then redeploy
@@ -59,5 +65,5 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 
 ## Engineering
 - ✅ Supabase migration with RLS on every table (verified on PostgreSQL 16)
-- ✅ 66 unit tests, 62 Playwright checks (desktop + mobile), lint, typecheck, production build
+- ✅ 70 unit tests, 68 Playwright checks (desktop + mobile), lint, typecheck, production build
 - ✅ Vercel-ready; `.env.example`; no secrets in the frontend

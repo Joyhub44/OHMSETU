@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CalendarDays, CircuitBoard, Cpu, Flame, Palette, Puzzle, Sigma, Trophy } from "lucide-react";
+import { CalendarDays, CircuitBoard, Cpu, Palette, Puzzle, Sigma } from "lucide-react";
 import { useApp } from "@/lib/app-state";
 import { DAILY_BONUS_XP, GAMES, dailyChallenge } from "@/lib/games/catalog";
 import { levelFor } from "@/lib/progress/model";
@@ -29,38 +29,12 @@ export function PlayHub() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="card p-5">
-          <p className="text-xs uppercase tracking-widest text-muted">Level</p>
-          <p className="mt-1 text-xl font-semibold text-heading">
-            {lvl.level} · {lvl.title}
-          </p>
-          <p className="text-sm text-muted">{progress.xp} XP</p>
-        </div>
-        <div className="card p-5">
-          <p className="flex items-center gap-1 text-xs uppercase tracking-widest text-muted">
-            <Flame className="h-3.5 w-3.5 text-saffron" /> Streak
-          </p>
-          <p className="mt-1 text-xl font-semibold text-heading">{progress.streak.count} day{progress.streak.count === 1 ? "" : "s"}</p>
-          <p className="text-sm text-muted">Learn or play on consecutive days to grow it.</p>
-        </div>
-        <div className="card p-5">
-          <p className="flex items-center gap-1 text-xs uppercase tracking-widest text-muted">
-            <Trophy className="h-3.5 w-3.5 text-saffron" /> Games played
-          </p>
-          <p className="mt-1 text-xl font-semibold text-heading">{progress.gamesPlayed}</p>
-          <p className="text-sm text-muted">Personal bests are saved on this device and synced when you sign in.</p>
-        </div>
-      </div>
-
       {daily && (
-        <div className="card flex flex-col gap-4 border-emerald-ohm/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="slab flex flex-col gap-5 rounded-lg p-6 sm:p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-emerald-ohm">
-              <CalendarDays className="h-4 w-4" /> Daily challenge · {daily.key}
-            </p>
-            <p className="mt-1 text-xl font-semibold text-heading">{daily.game.title}</p>
-            <p className="text-sm text-muted">Same puzzle for every player today, medium difficulty. Bonus +{DAILY_BONUS_XP} XP once per day.</p>
+            <p className="flex items-center gap-2 text-sm"><CalendarDays className="h-4 w-4" aria-hidden /> Today&apos;s challenge</p>
+            <p className="font-display mt-1 text-3xl font-semibold text-heading">{daily.game.title}</p>
+            <p className="mt-1 text-sm text-muted">Same puzzle for every player today, medium difficulty. Bonus +{DAILY_BONUS_XP} XP once per day.</p>
           </div>
           <div className="flex items-center gap-3">
             {dailyDone && <Badge tone="emerald">Bonus claimed</Badge>}
@@ -75,19 +49,35 @@ export function PlayHub() {
           return (
             <Link key={g.id} href={`/play/${g.id}`} className="card card-hover group flex flex-col p-6">
               <Icon className="h-8 w-8 text-cyan-ohm" aria-hidden />
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-lg font-semibold text-heading">{g.title}</h2>
+              <h2 className="mt-4 font-display text-2xl font-semibold leading-tight text-heading">{g.title}</h2>
               <p className="mt-1 text-sm text-muted">{g.tagline}</p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                <Badge tone="muted">{g.skill}</Badge>
-                <Badge tone="muted">{g.minutes} min</Badge>
-                <Badge tone="cyan">Best {progress.gameBests[g.id] ?? 0}</Badge>
-              </div>
+              <dl className="mt-auto grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 pt-5 text-sm">
+                <dt className="text-muted">Trains</dt>
+                <dd className="text-ink">{g.skill}</dd>
+                <dt className="text-muted">Takes</dt>
+                <dd className="text-ink">{g.minutes} min</dd>
+                <dt className="text-muted">Your best</dt>
+                <dd className="text-ink">{progress.gameBests[g.id] ?? "Not played yet"}</dd>
+              </dl>
             </Link>
           );
         })}
       </div>
+      <dl className="grid grid-cols-3 divide-x divide-line rounded-lg border border-line text-center">
+        {[
+          { l: "Level", v: `${lvl.level}`, d: lvl.title },
+          { l: "Streak", v: `${progress.streak.count}`, d: progress.streak.count === 1 ? "day in a row" : "days in a row" },
+          { l: "Games played", v: `${progress.gamesPlayed}`, d: `${progress.xp} XP in total` },
+        ].map((x) => (
+          <div key={x.l} className="px-2 py-5">
+            <dt className="text-sm text-muted">{x.l}</dt>
+            <dd className="font-display text-4xl font-semibold text-heading">{x.v}</dd>
+            <dd className="text-sm text-muted">{x.d}</dd>
+          </div>
+        ))}
+      </dl>
       <p className="text-xs text-muted">
-        Circuit Rescue readings are computed by the OHMSETU circuit solver on the faulty circuit. Resistance and logic games use exact formulas. Nothing is randomly invented.
+        Circuit Rescue readings are computed by the OHMSETU circuit solver on the faulty circuit. Resistance and logic games use exact formulas.
       </p>
     </div>
   );

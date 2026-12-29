@@ -58,12 +58,12 @@ export function CircuitRescue({ seed, difficulty, onFinish }: GameProps) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs uppercase tracking-widest text-muted">
+        <p className="text-xs text-muted">
           Round {idx + 1} / {rounds.length} · Score {Math.round(total * DIFFICULTY_MULT[difficulty])}
         </p>
         <ModeBadge mode="simulated" />
       </div>
-      <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-heading">{scenario.title}</h2>
+      <h2 className="mt-2 font-display text-xl font-semibold text-heading">{scenario.title}</h2>
       <p className="mt-1 text-sm text-muted">{scenario.brief}</p>
       <p className="mt-3 rounded-lg border border-warn/30 bg-warn/10 px-3 py-2 text-sm text-warn">Symptom: {symptom(scenario, res)}</p>
 
@@ -109,7 +109,7 @@ export function CircuitRescue({ seed, difficulty, onFinish }: GameProps) {
               })}
             </tbody>
           </table>
-          <p className="mt-2 text-[11px] text-muted">
+          <p className="mt-2 text-xs text-muted">
             Voltages are measured to ground with a {formatSI(DMM_INPUT_RESISTANCE, "Ω", 2)} meter input, just like a handheld DMM. Each probe costs 40 points.
           </p>
         </div>

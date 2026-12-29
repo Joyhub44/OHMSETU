@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { Badge, Container, PageHeader } from "@/components/ui/primitives";
 import { siteSearch } from "@/lib/search";
 
-export const metadata: Metadata = { title: "Search", description: "Search components, lessons, projects, kits, games and the glossary." };
+export const metadata: Metadata = { title: "Search", description: "Search components, lessons, projects, kits, services, workshops, games and the glossary." };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -23,13 +23,13 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
   const hits = siteSearch(q);
   return (
     <>
-      <PageHeader eyebrow="Search" title={q ? <>Results for &ldquo;{q.slice(0, 100)}&rdquo;</> : "Search OHMSETU"}>
+      <PageHeader title={q ? <>Results for &ldquo;{q.slice(0, 100)}&rdquo;</> : "Search OHMSETU"}>
         <form action="/search" className="flex max-w-xl gap-2" role="search">
           <label htmlFor="search-q" className="sr-only">
             Search
           </label>
           <input id="search-q" name="q" defaultValue={q} placeholder="Try: LED, 555, voltage divider, ESP32" className="flex-1 rounded-xl border border-line bg-navy-950 px-4 py-2.5 text-ink focus:border-cyan-ohm focus:outline-none" />
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-cyan-ohm px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-cyan-bright">
+          <button type="submit" className="inline-flex items-center gap-2 rounded-xl btn-primary px-4 py-2.5 text-sm font-semibold">
             <Search className="h-4 w-4" /> Search
           </button>
         </form>
@@ -38,7 +38,7 @@ async function SearchResults({ searchParams }: { searchParams: SP }) {
         {q && <p className="mb-4 text-sm text-muted">{hits.length} result{hits.length === 1 ? "" : "s"}</p>}
         {q && hits.length === 0 && (
           <div className="card p-6 text-sm text-muted">
-            Nothing matched. Try a broader word, browse the <Link href="/components" className="text-cyan-ohm hover:underline">Component Universe</Link> or check the{" "}
+            Nothing matched. Try a broader word, browse the <Link href="/components" className="text-cyan-ohm hover:underline">Components</Link> or check the{" "}
             <Link href="/knowledge#glossary" className="text-cyan-ohm hover:underline">
               glossary
             </Link>

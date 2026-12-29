@@ -26,11 +26,11 @@ async function CompareTable({ searchParams }: { searchParams: Promise<{ items?: 
 
   return (
     <>
-      <PageHeader eyebrow="Component Universe" title="Side-by-side comparison" description="Compare specifications, strengths and limitations to choose the right part." />
+      <PageHeader title="Side-by-side comparison" description="Compare specifications, strengths and limitations to choose the right part." />
       <Container className="py-10">
         {list.length < 2 ? (
           <p className="text-muted">
-            Choose two or three components using the compare button on the <Link href="/components" className="text-cyan-ohm">Component Universe</Link>.
+            Choose two or three components using the compare button on the <Link href="/components" className="text-cyan-ohm">Components</Link>.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -41,7 +41,7 @@ async function CompareTable({ searchParams }: { searchParams: Promise<{ items?: 
                   {list.map((c) => (
                     <th key={c.slug} className="p-3 align-bottom">
                       <SchematicSymbol kind={c.symbol} className="h-10 w-20 text-cyan-ohm" />
-                      <Link href={`/components/${c.slug}`} className="mt-2 block font-[family-name:var(--font-display)] text-base font-semibold text-heading hover:text-cyan-ohm">
+                      <Link href={`/components/${c.slug}`} className="mt-2 block font-display text-base font-semibold text-heading hover:text-cyan-ohm">
                         {c.name}
                       </Link>
                     </th>
@@ -68,7 +68,7 @@ async function CompareTable({ searchParams }: { searchParams: Promise<{ items?: 
 function Row({ label, cells, mono }: { label: string; cells: string[]; mono?: boolean }) {
   return (
     <tr className="border-t border-line/60">
-      <th scope="row" className="p-3 text-xs font-medium uppercase tracking-wider text-muted">{label}</th>
+      <th scope="row" className="p-3 text-xs font-medium text-muted">{label}</th>
       {cells.map((c, i) => (
         <td key={i} className={`whitespace-pre-line p-3 ${mono ? "font-mono text-xs text-cyan-bright" : "text-ink"}`}>{c}</td>
       ))}

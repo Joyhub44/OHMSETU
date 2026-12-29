@@ -482,3 +482,6 @@ void loop() {
 ];
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
+
+/** Lowest and highest indicative parts cost of a project, in rupees. */
+export const projectCost = (p: Project): [number, number] => p.bom.reduce<[number, number]>(([a, b], i) => [a + i.inr[0] * i.qty, b + i.inr[1] * i.qty], [0, 0]);

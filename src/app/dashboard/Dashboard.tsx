@@ -60,7 +60,7 @@ export function Dashboard() {
       {/* Profile & level */}
       <div className="card grid gap-6 p-6 md:grid-cols-[1fr_auto]">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-ohm to-emerald-ohm font-[family-name:var(--font-display)] text-2xl font-bold text-on-accent">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-ohm font-display text-2xl font-bold text-on-accent">
             {String(name).slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">

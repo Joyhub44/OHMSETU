@@ -7,7 +7,6 @@ import { Bookmark, BookmarkCheck, Scale, Search } from "lucide-react";
 import { COMPONENTS, searchComponents } from "@/data/components";
 import { CATEGORIES, type CategoryKey } from "@/data/types";
 import { SchematicSymbol } from "@/components/visuals/Symbol";
-import { Badge } from "@/components/ui/primitives";
 import { useApp } from "@/lib/app-state";
 
 export function ComponentBrowser() {
@@ -50,14 +49,14 @@ export function ComponentBrowser() {
           <option>Advanced</option>
         </select>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Categories">
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Categories">
         {(["all", ...Object.keys(CATEGORIES), "saved"] as const).map((k) => (
           <button
             key={k}
-            role="tab"
-            aria-selected={cat === k}
+            type="button"
+            aria-pressed={cat === k}
             onClick={() => setCat(k as CategoryKey | "all" | "saved")}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${cat === k ? "border-cyan-ohm bg-cyan-ohm/15 text-cyan-ohm" : "border-line text-muted hover:text-ink"}`}
+            className={"filter-btn"}
           >
             {k === "all" ? `All (${COMPONENTS.length})` : k === "saved" ? `Saved (${progress.savedComponents.length})` : CATEGORIES[k as CategoryKey].label}
           </button>
@@ -84,7 +83,7 @@ export function ComponentBrowser() {
       <p className="mt-6 text-sm text-muted" aria-live="polite">
         {list.length} component{list.length === 1 ? "" : "s"}
       </p>
-      <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {list.map((c) => {
           const saved = progress.savedComponents.includes(c.slug);
           return (
@@ -110,17 +109,13 @@ export function ComponentBrowser() {
                   </button>
                 </div>
               </div>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold text-heading">
+              <h2 className="mt-3 font-display text-xl font-semibold leading-tight text-heading">
                 <Link href={`/components/${c.slug}`} className="after:absolute after:inset-0">
                   {c.name}
                 </Link>
               </h2>
-              <p className="mt-1 text-sm text-cyan-bright">{c.tagline}</p>
-              <p className="mt-2 line-clamp-3 text-sm text-muted">{c.summary}</p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                <Badge tone="muted">{CATEGORIES[c.category].label}</Badge>
-                <Badge tone={c.level === "Beginner" ? "emerald" : "cyan"}>{c.level}</Badge>
-              </div>
+              <p className="mt-1 text-sm text-muted">{c.tagline}</p>
+              <p className="mt-auto pt-4 text-sm text-ink">{CATEGORIES[c.category].label}, {c.level.toLowerCase()}</p>
             </li>
           );
         })}

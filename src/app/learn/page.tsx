@@ -8,9 +8,8 @@ export default function LearnPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Learning paths"
-        title={<>Discover → Understand → <span className="text-gradient">Experiment</span> → Build</>}
-        description="Every lesson pairs a visual explanation with a live experiment and a knowledge check. Progress and XP are saved automatically."
+        title="Learn electronics, step by step"
+        description="Each lesson has a short explanation, a live experiment and a quick check. Your progress is saved as you go."
       />
       <Container className="py-10">
         <LearnPaths />

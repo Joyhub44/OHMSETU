@@ -18,10 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return p ? { title: p.title, description: p.summary } : {};
 }
 
-function H2({ n, children }: { n: number; children: React.ReactNode }) {
+function H2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-heading">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-ohm/15 font-mono text-sm text-cyan-ohm">{n}</span>
+    <h2 className="flex items-center gap-3 font-display text-2xl font-semibold text-heading">
       {children}
     </h2>
   );
@@ -36,18 +35,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
-      <section className="border-b border-line/60 bg-circuit">
+      <section className="border-b border-line bg-navy-850">
         <Container className="py-12">
-          <nav className="text-xs text-muted"><Link href="/projects" className="hover:text-cyan-ohm">Project Studio</Link> / {p.category}</nav>
+          <nav className="text-sm text-muted" aria-label="Breadcrumb"><Link href="/projects" className="link">Projects</Link> / {p.category}</nav>
           <div className="mt-4 flex flex-wrap gap-2">
             <Badge tone="muted">{p.category}</Badge>
             <Badge tone={p.difficulty === "Beginner" ? "emerald" : "cyan"}>{p.difficulty}</Badge>
             <Badge tone="muted"><Clock className="h-3 w-3" aria-hidden /> {p.duration}</Badge>
           </div>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-heading sm:text-5xl">{p.title}</h1>
+          <h1 className="font-display mt-3 max-w-4xl text-4xl font-semibold leading-[1.08] text-heading sm:text-5xl">{p.title}</h1>
           <p className="mt-3 max-w-2xl text-lg text-muted">{p.summary}</p>
           {p.labPreset && (
-            <Link href={`/lab?preset=${p.labPreset}`} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-ohm px-4 py-2.5 text-sm font-semibold text-on-accent hover:opacity-90">
+            <Link href={`/lab?preset=${p.labPreset}`} className="mt-6 inline-flex items-center gap-2 rounded-xl btn-primary px-5 min-h-11 font-semibold">
               <FlaskConical className="h-4 w-4" aria-hidden /> Simulate in the Virtual Lab
             </Link>
           )}
@@ -56,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <Container className="max-w-4xl space-y-14 py-12">
         <section>
-          <H2 n={1}>Overview & real-world application</H2>
+          <H2>Overview & real-world application</H2>
           <p className="mt-3 text-muted">{p.application}</p>
           <h3 className="mt-6 font-semibold text-heading">Learning objectives</h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -67,10 +66,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <H2 n={2}>Bill of materials</H2>
+          <H2>Bill of materials</H2>
           <div className="mt-4 overflow-x-auto rounded-xl border border-line">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="bg-navy-850 text-xs uppercase tracking-wider text-muted">
+              <thead className="bg-navy-850 text-xs text-muted">
                 <tr><th className="px-4 py-2.5">Item</th><th className="px-4 py-2.5">Qty</th><th className="px-4 py-2.5">Specification</th><th className="px-4 py-2.5 text-right">Est. ₹ / unit</th></tr>
               </thead>
               <tbody>
@@ -101,8 +100,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <H2 n={3}>Connections</H2>
-          <p className="mt-2 text-sm text-muted">Wire-by-wire connection list. Rendered schematics arrive with the schematic editor (Phase 3).</p>
+          <H2>Connections</H2>
+          <p className="mt-2 text-sm text-muted">Make these connections one at a time, with the power off.</p>
           <ul className="mt-4 divide-y divide-line/60 rounded-xl border border-line">
             {p.connections.map((c) => (
               <li key={c.from + c.to} className="flex flex-col gap-1 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-3">
@@ -116,11 +115,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <H2 n={4}>Design calculations & simulation</H2>
+          <H2>Design calculations & simulation</H2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {p.designMath.map((d) => (
               <div key={d.label} className="card p-4">
-                <p className="text-xs uppercase tracking-wider text-muted">{d.label}</p>
+                <p className="text-xs text-muted">{d.label}</p>
                 <p className="mt-1 font-mono text-sm text-cyan-bright">{d.value}</p>
               </div>
             ))}
@@ -129,11 +128,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <H2 n={5}>Step-by-step construction</H2>
+          <H2>Step-by-step construction</H2>
           <ol className="mt-4 space-y-3">
             {p.steps.map((s, i) => (
               <li key={s} className="flex gap-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-ohm/40 font-mono text-xs text-cyan-ohm">{i + 1}</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line font-mono text-sm text-heading">{i + 1}</span>
                 <p className="pt-0.5 text-ink">{s}</p>
               </li>
             ))}
@@ -142,7 +141,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {p.code && (
           <section>
-            <H2 n={6}>Source code</H2>
+            <H2>Source code</H2>
             <div className="mt-4">
               <CodeBlock filename={p.code.filename} code={p.code.source} />
             </div>
@@ -156,14 +155,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         )}
 
         <section>
-          <H2 n={p.code ? 7 : 6}>Expected results</H2>
+          <H2>Expected results</H2>
           <ul className="mt-3 space-y-1 text-ink">
             {p.expected.map((e) => <li key={e}>✓ {e}</li>)}
           </ul>
         </section>
 
         <section>
-          <H2 n={p.code ? 8 : 7}>Troubleshooting</H2>
+          <H2>Troubleshooting</H2>
           <div className="mt-4 space-y-3">
             {p.troubleshooting.map((t) => (
               <div key={t.problem} className="rounded-xl border border-line bg-navy-900/50 p-4">
@@ -175,7 +174,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section>
-          <H2 n={p.code ? 9 : 8}>Possible improvements</H2>
+          <H2>Possible improvements</H2>
           <ul className="mt-3 space-y-2">
             {p.improvements.map((i) => (
               <li key={i} className="flex gap-2 text-sm text-ink"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-emerald-ohm" aria-hidden />{i}</li>
