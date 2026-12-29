@@ -36,7 +36,7 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - 🟡 AI project generator (mentor "Project generator" mode; built, switched off with the mentor)
 
 ## Kits
-- ✅ One kit per learning path (4), with contents, purpose of each part, what else is needed, matching projects and a copyable parts list
+- ✅ One kit per learning path (4), with contents, purpose of each part, what else is needed, matching projects, a picture and a copyable parts list
 - ⏳ Buying: no kit is on sale yet, so no price or buy button is shown. To sell one, add `offer: { seller, priceInr, url }` to it in `src/data/kits.ts`; the link can be a payment page or a partner's product page
 
 ## AI Mentor (built, switched off: shown as "Coming soon" to avoid API cost)
