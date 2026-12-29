@@ -4,8 +4,8 @@ export interface ContactDetails {
   email?: string;
 }
 
-/** Shown publicly on the services and workshops pages. While empty, the site says enquiries open soon. */
-export const CONTACT: ContactDetails = {};
+/** Shown publicly in the footer and on the services and workshops pages. While empty, the site says enquiries open soon. */
+export const CONTACT: ContactDetails = { email: "ohmsetu.in@gmail.com" };
 
 /** Link that starts an enquiry about a topic, or null while no contact details are set. */
 export function enquiryLink(topic: string, contact: ContactDetails = CONTACT): string | null {

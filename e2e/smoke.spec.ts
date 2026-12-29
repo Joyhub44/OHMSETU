@@ -195,3 +195,12 @@ test("no page scrolls sideways", async ({ page, isMobile }) => {
     expect(scroll, path).toBeLessThanOrEqual(client);
   }
 });
+
+test("every service and workshop has an enquiry button that starts an email", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.getByRole("link", { name: /Ask about this/ })).toHaveCount(6);
+  await expect(page.getByRole("link", { name: /Ask about this.*PCB design/ })).toHaveAttribute("href", /^mailto:ohmsetu\.in@gmail\.com\?subject=.*PCB%20design&body=/);
+  await page.goto("/workshops");
+  await expect(page.getByRole("link", { name: /Invite us to your/ })).toHaveCount(2);
+  await expect(page.locator("footer").getByRole("link", { name: "ohmsetu.in@gmail.com" })).toBeVisible();
+});

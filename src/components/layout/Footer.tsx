@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LEARN_NAV, MAIN_NAV } from "@/lib/nav";
+import { CONTACT } from "@/data/contact";
 import { Logo } from "./Logo";
 import { TaranggLink } from "./TaranggLink";
 
@@ -33,7 +34,12 @@ export function Footer() {
             <span className="flex-1 bg-[#ffffff]" />
             <span className="flex-1 bg-india-green" />
           </div>
-          <TaranggLink className="mt-6" />
+          {CONTACT.email && (
+            <a href={`mailto:${CONTACT.email}`} className="mt-4 flex min-h-11 w-fit items-center text-sm font-medium text-heading underline underline-offset-4">
+              {CONTACT.email}
+            </a>
+          )}
+          <TaranggLink className="mt-3" />
         </div>
         {COLS.map((c) => (
           <div key={c.title}>

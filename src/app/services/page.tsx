@@ -66,6 +66,14 @@ export default function ServicesPage() {
                 ? "If it involves electronics, code or a 3D printed part, ask. We will tell you if we can help."
                 : "Enquiries open soon, and contact details will appear here. Until then, follow Tarangg for news."}
             </p>
+            {CONTACT.email && (
+              <p className="mt-2 text-muted">
+                You can also write to{" "}
+                <a href={`mailto:${CONTACT.email}`} className="font-medium text-cyan-ohm underline underline-offset-4">
+                  {CONTACT.email}
+                </a>
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-3">
             {open ? <EnquiryButton topic="Something else" label="Tell us your idea" /> : <TaranggLink />}
