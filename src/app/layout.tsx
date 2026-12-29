@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Anek_Latin, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { AppStateProvider } from "@/lib/app-state";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,9 +7,10 @@ import { Footer } from "@/components/layout/Footer";
 import { Toasts } from "@/components/layout/Toasts";
 import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const space = Space_Grotesk({ variable: "--font-space", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+// Anek and IBM Plex both have matching Devanagari families, ready for the Hindi edition.
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"] });
+const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   title: {
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${space.variable} ${mono.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${anek.variable} ${plex.variable} ${mono.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
       <head>
         {/* Sets the saved light/dark theme before first paint to avoid a flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

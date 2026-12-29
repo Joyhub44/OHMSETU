@@ -32,7 +32,7 @@ export default async function GamePage({
   if (!g) notFound();
   return (
     <>
-      <PageHeader eyebrow="OHMSETU Play" title={g.title} description={g.tagline} />
+      <PageHeader title={g.title} description={g.tagline} />
       <Container className="py-10">
         <Suspense fallback={<div className="card h-96 animate-pulse" aria-busy="true" />}>
           <ShellFromParams gameId={g.id} searchParams={searchParams} />

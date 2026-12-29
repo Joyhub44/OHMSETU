@@ -76,7 +76,7 @@ export function SymbolMatch({ seed, difficulty, onFinish }: GameProps) {
                   <span className="font-medium text-ink">{c.label}</span>
                 )
               ) : (
-                <span className="font-[family-name:var(--font-display)] text-lg text-cyan-ohm/40">Ω</span>
+                <span className="font-display text-lg text-cyan-ohm/40">Ω</span>
               )}
             </button>
           );

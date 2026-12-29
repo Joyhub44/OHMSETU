@@ -26,11 +26,8 @@ export default function MentorPage({ searchParams }: { searchParams: SP }) {
   return (
     <>
       <PageHeader
-        eyebrow="AI Mentor"
         title={
-          <>
-            Your electronics <span className="text-gradient">mentor</span>, any time
-          </>
+          "AI Mentor"
         }
         description={AI_MENTOR_ENABLED ? "Powered by Claude. Ask why, not just what. The mentor explains, shows the maths, flags safety and points you to the Virtual Lab to try things yourself." : "Coming soon: an AI tutor that explains, shows the maths, drafts projects and helps you debug."}
       />

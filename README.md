@@ -26,7 +26,7 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full checklist, including what 
 
 ### Honesty rules built into the product
 
-* Every interactive result carries a badge: **Simulated** (MNA solver), **Calculated** (closed-form formula) or **Illustrative** (animation only).
+* Every interactive result carries a badge: **Simulated** (MNA solver), **Calculated** (closed-form formula) or **Illustration** (animation only).
 * Specs come from named manufacturer datasheets; nothing is invented. Typical values are labelled as typical.
 * AI-generated designs are labelled as unvalidated drafts.
 * Unfinished features are labelled as planned, never faked.

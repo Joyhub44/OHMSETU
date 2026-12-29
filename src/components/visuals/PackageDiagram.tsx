@@ -19,7 +19,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
     "aria-label": `Pin ${pins[i].num}: ${pins[i].name}`,
     style: { cursor: "pointer" },
   });
-  const hl = (i: number) => (active === i ? "#22d3ee" : "#9aa7c7");
+  const hl = (i: number) => (active === i ? "var(--color-cyan-ohm)" : "#9aa7c7");
 
   let svg: React.ReactNode;
   if (type === "dip-8" || type === "dip-14" || type === "dip-28") {
@@ -41,7 +41,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
           return (
             <g key={p.num} {...pinProps(i)}>
               <rect x={left ? 94 : 210} y={y - 6} width="16" height="12" fill={hl(i)} rx="2" />
-              <text x={left ? 88 : 232} y={y + 4} textAnchor={left ? "end" : "start"} fontSize="12" fill={active === i ? "#22d3ee" : "#e6edf7"} fontFamily="monospace">
+              <text x={left ? 88 : 232} y={y + 4} textAnchor={left ? "end" : "start"} fontSize="12" fill={active === i ? "var(--color-cyan-ohm)" : "var(--color-ink)"} fontFamily="monospace">
                 {left ? `${p.name} ${p.num}` : `${p.num} ${p.name}`}
               </text>
             </g>
@@ -70,7 +70,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
           return (
             <g key={p.num} {...pinProps(i)}>
               <rect x={x - 3} y="120" width="6" height="70" fill={hl(i)} />
-              <text x={x} y="208" textAnchor="middle" fontSize="12" fill={active === i ? "#22d3ee" : "#e6edf7"} fontFamily="monospace">
+              <text x={x} y="208" textAnchor="middle" fontSize="12" fill={active === i ? "var(--color-cyan-ohm)" : "var(--color-ink)"} fontFamily="monospace">
                 {p.name.match(/\(([^)]+)\)/)?.[1] ?? p.name.split(" ")[0]}
               </text>
             </g>
@@ -87,7 +87,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
       <svg viewBox="0 0 300 120" className="w-full max-w-sm">
         <g {...pinProps(0)}>
           <rect x="10" y="57" width="80" height="6" fill={hl(0)} />
-          <text x="40" y="45" textAnchor="middle" fontSize="12" fill={active === 0 ? "#22d3ee" : "#e6edf7"}>
+          <text x="40" y="45" textAnchor="middle" fontSize="12" fill={active === 0 ? "var(--color-cyan-ohm)" : "var(--color-ink)"}>
             {pins[0].name}
           </text>
         </g>
@@ -105,7 +105,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
         {type === "radial" && <rect x="190" y="30" width="16" height="60" fill="#93c5fd" opacity="0.7" />}
         <g {...pinProps(1)}>
           <rect x="210" y="57" width="80" height="6" fill={hl(1)} />
-          <text x="250" y="45" textAnchor="middle" fontSize="12" fill={active === 1 ? "#22d3ee" : "#e6edf7"}>
+          <text x="250" y="45" textAnchor="middle" fontSize="12" fill={active === 1 ? "var(--color-cyan-ohm)" : "var(--color-ink)"}>
             {pins[1].name}
           </text>
         </g>
@@ -120,7 +120,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
     svg = (
       <svg viewBox="0 0 300 70" className="w-full max-w-sm">
         <rect x="10" y="10" width="280" height="50" rx="8" fill="#0f3b2e" stroke="#14b8a6" />
-        <text x="150" y="40" textAnchor="middle" fontSize="13" fill="#e6edf7" fontFamily="monospace">
+        <text x="150" y="40" textAnchor="middle" fontSize="13" fill="var(--color-ink)" fontFamily="monospace">
           {component.package.type === "board" ? "Development board" : "Module"} · {pins.length} pin groups
         </text>
       </svg>
@@ -142,7 +142,7 @@ export function PackageDiagram({ component }: { component: ComponentProfile }) {
       </div>
       <table className="mt-3 w-full text-left text-sm">
         <thead>
-          <tr className="text-xs uppercase tracking-wider text-muted">
+          <tr className="text-xs text-muted">
             <th className="py-1.5 pr-3 font-medium">Pin</th>
             <th className="py-1.5 pr-3 font-medium">Name</th>
             <th className="py-1.5 font-medium">Function</th>

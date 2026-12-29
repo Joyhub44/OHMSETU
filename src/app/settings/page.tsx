@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Settings", description: "Account, pr
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader eyebrow="Settings" title="Settings" description="Manage your account, profile, data and plan." />
+      <PageHeader title="Settings" description="Manage your account, profile, data and plan." />
       <Container className="py-10">
         <SettingsPanel />
       </Container>

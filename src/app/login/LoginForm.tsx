@@ -54,7 +54,7 @@ export function LoginForm() {
     <div className="card w-full max-w-md p-8">
       <div className="flex flex-col items-center text-center">
         <LogoMark size={48} />
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-bold text-heading">{mode === "signin" ? "Welcome back" : "Create your free account"}</h1>
+        <h1 className="mt-4 font-display text-2xl font-semibold text-heading">{mode === "signin" ? "Welcome back" : "Create your free account"}</h1>
         <p className="mt-1 text-sm text-muted">Sync progress, saved parts and circuits across devices.</p>
       </div>
 

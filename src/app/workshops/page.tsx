@@ -8,12 +8,10 @@ export default function WorkshopsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Upcoming workshops"
-        title={<>Hands-on electronics, <span className="text-gradient">at your school or college</span>.</>}
+        title="Workshops at your school or college"
         description="We are preparing workshops for schools and colleges. Topics may still change, and each date appears here once it is confirmed."
       />
-      <Container className="py-10">
-        <h2 className="sr-only">Workshops</h2>
+      <Container className="py-12 sm:py-16">
         <WorkshopCards />
       </Container>
     </>

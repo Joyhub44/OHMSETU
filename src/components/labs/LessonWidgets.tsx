@@ -76,7 +76,7 @@ export function SeriesParallelWidget() {
         <Readout label="Total current" value={formatSI(total, "A")} tone="emerald" />
       </div>
       <table className="mt-4 w-full text-sm">
-        <thead><tr className="text-left text-xs uppercase tracking-wider text-muted"><th className="py-1">Resistor</th><th>Voltage</th><th>Current</th><th>Power</th></tr></thead>
+        <thead><tr className="text-left text-xs text-muted"><th className="py-1">Resistor</th><th>Voltage</th><th>Current</th><th>Power</th></tr></thead>
         <tbody className="font-mono">
           {["R1", "R2", "R3"].map((id) => {
             const e = res.elements[id];

@@ -54,10 +54,10 @@ export function Plot({
             <g key={i}>
               <line x1={sx(fx)} x2={sx(fx)} y1={pad.t} y2={H - pad.b} stroke="#14224a" />
               <line x1={pad.l} x2={W - pad.r} y1={sy(fy)} y2={sy(fy)} stroke="#14224a" />
-              <text x={sx(fx)} y={H - pad.b + 14} textAnchor="middle" fontSize="10" fill="#94a3c4" fontFamily="monospace">
+              <text x={sx(fx)} y={H - pad.b + 14} textAnchor="middle" fontSize="10" fill="var(--color-muted)" fontFamily="monospace">
                 {formatX(fx)}
               </text>
-              <text x={pad.l - 6} y={sy(fy) + 3} textAnchor="end" fontSize="10" fill="#94a3c4" fontFamily="monospace">
+              <text x={pad.l - 6} y={sy(fy) + 3} textAnchor="end" fontSize="10" fill="var(--color-muted)" fontFamily="monospace">
                 {formatY(fy)}
               </text>
             </g>
@@ -81,10 +81,10 @@ export function Plot({
           </text>
         </g>
       ))}
-      <text x={(W + pad.l) / 2} y={H - 6} textAnchor="middle" fontSize="11" fill="#cbd5e1">
+      <text x={(W + pad.l) / 2} y={H - 6} textAnchor="middle" fontSize="11" fill="var(--color-muted)">
         {xLabel}
       </text>
-      <text x={12} y={H / 2} textAnchor="middle" fontSize="11" fill="#cbd5e1" transform={`rotate(-90 12 ${H / 2})`}>
+      <text x={12} y={H / 2} textAnchor="middle" fontSize="11" fill="var(--color-muted)" transform={`rotate(-90 12 ${H / 2})`}>
         {yLabel}
       </text>
       <g>

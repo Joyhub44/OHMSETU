@@ -1,75 +1,48 @@
 import Link from "next/link";
+import { LEARN_NAV, MAIN_NAV } from "@/lib/nav";
 import { Logo } from "./Logo";
 import { TaranggLink } from "./TaranggLink";
 
-const cols = [
+const LINKS = (hrefs: string[]) => MAIN_NAV.filter((l) => hrefs.includes(l.href));
+
+const COLS = [
+  { title: "Learn", links: LEARN_NAV },
+  { title: "Build", links: LINKS(["/lab", "/projects", "/kits"]) },
+  { title: "Work with us", links: LINKS(["/services", "/workshops"]) },
   {
-    title: "Explore",
+    title: "More",
     links: [
-      ["/components", "Component Universe"],
-      ["/learn", "Learning paths"],
-      ["/knowledge", "Knowledge Hub"],
-      ["/updates", "Hardware updates"],
-      ["/search", "Search"],
-    ],
-  },
-  {
-    title: "Build",
-    links: [
-      ["/lab", "Virtual Lab"],
-      ["/projects", "Project Studio"],
-      ["/kits", "Kits"],
-      ["/play", "OHMSETU Play"],
-      ["/mentor", "AI Mentor"],
-    ],
-  },
-  {
-    title: "Work with us",
-    links: [
-      ["/services", "Services"],
-      ["/workshops", "Workshops"],
-      ["/community", "Community"],
-    ],
-  },
-  {
-    title: "You",
-    links: [
-      ["/dashboard", "Dashboard"],
-      ["/login", "Sign in / Register"],
-      ["/settings", "Settings"],
+      { href: "/updates", label: "Hardware updates" },
+      { href: "/community", label: "Community" },
+      { href: "/mentor", label: "AI Mentor" },
+      { href: "/dashboard", label: "My progress" },
+      { href: "/settings", label: "Settings" },
     ],
   },
 ];
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-line/70 bg-navy-950">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
-        <div>
+    <footer className="slab">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.7fr_repeat(4,1fr)]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-muted">
-            Where Curiosity Becomes Creation. An Indian-born electronics learning, simulation and innovation ecosystem.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
-            <span className="flex h-2 w-6 overflow-hidden rounded-full">
-              <span className="flex-1 bg-saffron" />
-              <span className="flex-1 bg-flag-white" />
-              <span className="flex-1 bg-india-green" />
-            </span>
-            Made in India. Built for the World.
-          </p>
-          <div className="mt-4">
-            <TaranggLink />
+          <p className="mt-5 max-w-xs text-sm">Where curiosity becomes creation. Made in India, built for the world.</p>
+          <div className="mt-4 flex h-1 w-24" aria-hidden>
+            <span className="flex-1 bg-saffron" />
+            <span className="flex-1 bg-[#ffffff]" />
+            <span className="flex-1 bg-india-green" />
           </div>
+          <TaranggLink className="mt-6" />
         </div>
-        {cols.map((c) => (
+        {COLS.map((c) => (
           <div key={c.title}>
-            <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-wide text-ink">{c.title}</h2>
-            <ul className="mt-3 space-y-2">
-              {c.links.map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href} className="text-sm text-muted hover:text-cyan-ohm">
-                    {label}
+            <h2 className="font-display text-lg font-semibold text-heading">{c.title}</h2>
+            <ul className="mt-3 space-y-2.5">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm hover:text-heading hover:underline">
+                    {l.label}
                   </Link>
                 </li>
               ))}
@@ -77,8 +50,10 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-line/50 py-5 text-center text-xs text-muted">
-        © 2026 OHMSETU · Educational content. Always verify designs against manufacturer datasheets before building.
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <p className="border-t border-line py-6 text-sm">
+          © 2026 OHMSETU. Educational content: check every design against the manufacturer&apos;s datasheet before you build it.
+        </p>
       </div>
     </footer>
   );

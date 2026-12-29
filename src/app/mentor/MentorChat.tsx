@@ -141,7 +141,7 @@ export function MentorChat({
     <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
       <aside className="space-y-4">
         <div className="card p-4">
-          <p className="text-xs uppercase tracking-widest text-muted">Mode</p>
+          <p className="text-xs text-muted">Mode</p>
           <div className="mt-2 grid gap-2">
             {(Object.keys(MENTOR_MODES) as MentorMode[]).map((m) => (
               <button
@@ -159,7 +159,7 @@ export function MentorChat({
         </div>
         {comp && (
           <div className="card p-4 text-sm">
-            <p className="text-xs uppercase tracking-widest text-muted">Context</p>
+            <p className="text-xs text-muted">Context</p>
             <p className="mt-1 text-ink">{comp.name}</p>
             <p className="mt-1 text-xs text-muted">The mentor is grounded in this part&apos;s OHMSETU profile ({comp.datasheet.manufacturer} datasheet data).</p>
             <Link href={`/components/${comp.slug}`} className="mt-2 inline-block text-xs text-cyan-ohm hover:underline">
@@ -249,7 +249,7 @@ export function MentorChat({
             <Eraser className="h-4 w-4" />
           </Button>
         </form>
-        <div className="flex flex-wrap items-center gap-2 px-3 pb-3 text-[11px] text-muted">
+        <div className="flex flex-wrap items-center gap-2 px-3 pb-3 text-xs text-muted">
           <Badge tone="muted">Claude Opus 5.5</Badge>
           <span>Enter to send · Shift+Enter for a new line</span>
         </div>

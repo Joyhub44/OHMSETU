@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Community", description: "What is av
 
 const AVAILABLE = [
   { icon: Share2, title: "Share circuits by link", desc: "Every Virtual Lab circuit can be shared as a link that opens it for anyone.", href: "/lab" },
-  { icon: Trophy, title: "Game leaderboards", desc: "Top scores per game when this deployment is connected to Supabase.", href: "/play" },
+  { icon: Trophy, title: "Game leaderboards", desc: "Top scores per game.", href: "/play" },
 ];
 
 const PLANNED = [
@@ -19,7 +19,7 @@ const PLANNED = [
 export default function CommunityPage() {
   return (
     <>
-      <PageHeader eyebrow="Community" title="Build together" description="OHMSETU's community features are being built in stages. Here is exactly what works today and what is planned." />
+      <PageHeader title="Build together" description="What you can share today, and what we are planning next." />
       <Container className="space-y-10 py-10">
         <section>
           <h2 className="flex items-center gap-2 text-lg font-semibold text-heading">
@@ -54,7 +54,6 @@ export default function CommunityPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-muted">The database schema already includes tables for posts and comments with row-level security, so these features can be switched on without a migration rewrite.</p>
         </section>
       </Container>
     </>

@@ -53,13 +53,13 @@ export function ResistanceChallenge({ seed, difficulty, onFinish }: GameProps) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs uppercase tracking-widest text-muted">
+        <p className="text-xs text-muted">
           Round {idx + 1} / {ROUNDS} · Score {Math.round(total * DIFFICULTY_MULT[difficulty])}
         </p>
         <ModeBadge mode="calculated" />
       </div>
       <p className="mt-4 text-sm text-muted">Target resistance</p>
-      <p className="font-[family-name:var(--font-display)] text-4xl font-bold text-heading">{formatOhms(p.target)}</p>
+      <p className="font-display text-4xl font-bold text-heading">{formatOhms(p.target)}</p>
 
       <p className="mt-5 text-sm font-medium text-ink">Your tray (standard E12 parts)</p>
       <div className="mt-2 flex flex-wrap gap-2">

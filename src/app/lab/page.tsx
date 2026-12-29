@@ -4,20 +4,20 @@ import { Container } from "@/components/ui/primitives";
 import { Workbench } from "@/components/lab/Workbench";
 
 export const metadata: Metadata = {
-  title: "Virtual Electronics Lab",
+  title: "Virtual Lab",
   description: "Build circuits on a virtual breadboard and simulate them with a real circuit solver, multimeter and oscilloscope.",
 };
 
 export default function LabPage() {
   return (
-    <div className="bg-circuit">
+    <div>
       <Container className="py-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-ohm">Module C · Virtual Electronics Lab</p>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-heading sm:text-3xl">Breadboard workbench</h1>
+            <h1 className="font-display text-3xl font-semibold text-heading sm:text-4xl">Virtual Lab</h1>
+            <p className="text-muted">Choose a part, click two holes to place it, then join it up with wires. New here? Load an example first.</p>
           </div>
-          <details className="max-w-xl text-xs text-muted">
+          <details className="max-w-xl text-sm text-muted">
             <summary className="cursor-pointer text-cyan-ohm">How the simulation works</summary>
             <p className="mt-2">
               Your breadboard is converted into a netlist (strips + wires = nodes) and solved with Modified Nodal Analysis. Diodes, LEDs and the NPN transistor use

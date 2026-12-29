@@ -46,3 +46,11 @@ The Virtual Lab turns the breadboard into a netlist with union-find over strips 
 ## Rendering
 
 Content pages are statically prerendered (component, lesson and project pages via `generateStaticParams`). Pages that read search parameters render that part inside `<Suspense>` so the shell stays static (Partial Prerendering). Browser-only data (localStorage, the learner's local date for the daily challenge) is read after mount to avoid hydration mismatches.
+
+## Design system
+
+- Tokens live in `src/app/globals.css`: one ink (navy), one interaction colour (`cyan-ohm`), saffron only for the main action on a navy `.slab`. Other hues carry meaning: emerald = correct, warn/danger = caution, and the four kit levels.
+- Shared pieces: `.card` for things you operate, `.filter-btn`, `.link`, `.btn-primary`, and `PageHeader`, `SectionTitle`, `ButtonLink` in `components/ui/primitives.tsx`. Prefer ruled lists to grids of cards.
+- Avoid gradients, glows, coloured words in headings, uppercase labels above headings and decorative badges.
+- Type: Anek Latin for headings, IBM Plex Sans and Mono for the rest. Both families have Devanagari versions for the Hindi edition.
+- `src/lib/nav.ts` is the single site map used by the top bar, phone menu and footer. Add new pages there.

@@ -59,7 +59,7 @@ export function LogicGateChallenge({ seed, difficulty, onFinish }: GameProps) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs uppercase tracking-widest text-muted">
+        <p className="text-xs text-muted">
           Puzzle {idx + 1} / {ROUNDS} · Score {Math.round(total * DIFFICULTY_MULT[difficulty])}
         </p>
         <ModeBadge mode="calculated" />
