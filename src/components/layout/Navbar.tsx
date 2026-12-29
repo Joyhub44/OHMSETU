@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { LayoutDashboard, LogIn, Menu, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, LayoutDashboard, LogIn, Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { useApp } from "@/lib/app-state";
 import { levelFor } from "@/lib/progress/model";
 
-export const NAV_LINKS = [
+/** `more` links sit in the "More" menu on desktop, because the top bar has no room for them. */
+export const NAV_LINKS: Array<{ href: string; label: string; more?: boolean }> = [
   { href: "/", label: "Home" },
   { href: "/components", label: "Components" },
   { href: "/learn", label: "Learn" },
@@ -17,11 +18,58 @@ export const NAV_LINKS = [
   { href: "/lab", label: "Virtual Lab" },
   { href: "/projects", label: "Projects" },
   { href: "/kits", label: "Kits" },
-  { href: "/knowledge", label: "Knowledge Hub" },
-  { href: "/updates", label: "Updates" },
-  { href: "/community", label: "Community" },
-  { href: "/mentor", label: "AI Mentor" },
+  { href: "/services", label: "Services" },
+  { href: "/workshops", label: "Workshops" },
+  { href: "/knowledge", label: "Knowledge Hub", more: true },
+  { href: "/updates", label: "Updates", more: true },
+  { href: "/community", label: "Community", more: true },
+  { href: "/mentor", label: "AI Mentor", more: true },
 ];
+
+function MoreMenu({ isActive }: { isActive: (href: string) => boolean }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const links = NAV_LINKS.filter((l) => l.more);
+
+  return (
+    <div
+      className="relative"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        setOpen(false);
+        button.current?.focus();
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="more-nav"
+        className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-sm transition-colors ${
+          links.some((l) => isActive(l.href)) ? "bg-cyan-ohm/10 text-cyan-ohm" : "text-muted hover:text-ink"
+        }`}
+      >
+        More <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      {open && (
+        // tabIndex keeps focus inside the menu when its padding is clicked
+        <ul id="more-nav" tabIndex={-1} className="absolute right-0 top-full mt-2 w-48 rounded-xl border border-line bg-navy-900 p-1.5 shadow-xl outline-none">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className={`block rounded-lg px-3 py-2 text-sm ${isActive(l.href) ? "bg-cyan-ohm/10 text-cyan-ohm" : "text-ink hover:bg-navy-800"}`}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -46,7 +94,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-0.5 xl:flex">
-          {NAV_LINKS.slice(1).map((l) => (
+          {NAV_LINKS.filter((l) => l.href !== "/" && !l.more).map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -57,6 +105,7 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
+          <MoreMenu key={pathname} isActive={isActive} />
         </nav>
 
         <div className="ml-auto flex items-center gap-2 xl:ml-0">

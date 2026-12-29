@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { KITS } from "../src/data/kits";
 
-const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
+const PAGES = ["/", "/components", "/components/resistor", "/learn", "/learn/ohms-law", "/lab", "/play", "/projects", "/projects/first-led-circuit", "/kits", "/kits/beginner", "/kits/professional", "/services", "/workshops", "/mentor", "/search?q=led", "/dashboard", "/login", "/settings", "/community", "/knowledge", "/updates"];
 
 test.describe("every main page renders without errors", () => {
   for (const path of PAGES) {
@@ -100,4 +100,28 @@ test("kits without an offer show no price and no buy button", async ({ page }) =
     await expect(page.getByRole("link", { name: /buy this kit/i })).toHaveCount(0);
     await expect(page.locator("article")).not.toContainText("₹");
   }
+});
+
+test("the More menu opens, closes with Escape and reaches its pages", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones use the full mobile menu");
+  await page.goto("/");
+  const more = page.getByRole("button", { name: "More" });
+  await more.click();
+  const link = page.locator("#more-nav").getByRole("link", { name: "Knowledge Hub" });
+  await expect(link).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(link).toHaveCount(0);
+  await more.click();
+  await link.click();
+  await expect(page).toHaveURL(/\/knowledge$/);
+  await expect(page.locator("#more-nav")).toHaveCount(0);
+});
+
+test("the top bar fits on a 1280 px screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop layout only");
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+  const nav = await page.getByRole("navigation", { name: "Main" }).evaluate((n) => [n.scrollWidth, n.clientWidth]);
+  expect(nav[0]).toBeLessThanOrEqual(nav[1]);
 });

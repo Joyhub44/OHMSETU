@@ -24,12 +24,19 @@ const cols = [
     ],
   },
   {
+    title: "Work with us",
+    links: [
+      ["/services", "Services"],
+      ["/workshops", "Workshops"],
+      ["/community", "Community"],
+    ],
+  },
+  {
     title: "You",
     links: [
       ["/dashboard", "Dashboard"],
       ["/login", "Sign in / Register"],
       ["/settings", "Settings"],
-      ["/community", "Community"],
     ],
   },
 ];
@@ -37,7 +44,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-line/70 bg-navy-950">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-muted">

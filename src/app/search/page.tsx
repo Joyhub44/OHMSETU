@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { Badge, Container, PageHeader } from "@/components/ui/primitives";
 import { siteSearch } from "@/lib/search";
 
-export const metadata: Metadata = { title: "Search", description: "Search components, lessons, projects, kits, games and the glossary." };
+export const metadata: Metadata = { title: "Search", description: "Search components, lessons, projects, kits, services, workshops, games and the glossary." };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 

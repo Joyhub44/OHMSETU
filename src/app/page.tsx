@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AI_MENTOR_ENABLED } from "@/lib/features";
-import { ArrowRight, Bot, BookOpen, CircuitBoard, Cpu, FlaskConical, Gamepad2, Hammer, Lightbulb, Microchip, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowRight, Bot, BookOpen, CircuitBoard, Cpu, FlaskConical, Gamepad2, Hammer, Lightbulb, Microchip, Sparkles, Users, Wrench, Zap } from "lucide-react";
 
 /** Colour rotation so neighbouring cards never share an accent. */
 const TONES: AccentTone[] = ["cyan", "violet", "emerald", "pink", "amber", "sky"];
@@ -12,6 +12,7 @@ const PATHS = [
   { href: "/lab", label: "Virtual Lab", blurb: "Build & measure", icon: FlaskConical, tone: "emerald" },
   { href: "/play", label: "Play", blurb: "Earn XP in games", icon: Gamepad2, tone: "amber" },
   { href: "/projects", label: "Projects", blurb: "Make real things", icon: Hammer, tone: "violet" },
+  { href: "/services", label: "Services", blurb: "Idea to product", icon: Wrench, tone: "pink" },
 ] as const;
 import { UPDATES } from "@/data/updates";
 import { COMPONENTS } from "@/data/components";
@@ -26,6 +27,8 @@ import { LogoMark } from "@/components/layout/Logo";
 import { HeroCircuit } from "@/components/home/HeroCircuit";
 import { ComponentDiscovery } from "@/components/home/ComponentDiscovery";
 import { KitCards } from "@/components/kits/KitCards";
+import { JourneyTrack, ServiceTiles } from "@/components/services/ServiceVisuals";
+import { WorkshopCards } from "@/components/workshops/WorkshopCards";
 import { OhmsLawWidget } from "@/components/labs/LessonWidgets";
 
 function Section({ id, children, className = "" }: { id: string; children: React.ReactNode; className?: string }) {
@@ -103,9 +106,9 @@ export default function Home() {
       {/* 1b. Pick your path */}
       <section aria-label="Explore OHMSETU" className="border-b border-line/40 py-10">
         <Container>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {PATHS.map((p) => (
-              <li key={p.href} className={p.href === "/projects" ? "col-span-2 sm:col-span-1" : ""}>
+              <li key={p.href}>
                 <Link href={p.href} className="card card-hover group flex h-full items-center gap-3 p-4" style={chip(p.tone)}>
                   <span className="icon-chip h-11 w-11 shrink-0 rounded-xl" aria-hidden>
                     <p.icon className="h-5 w-5 transition-transform group-hover:scale-110" />
@@ -332,6 +335,22 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* 9b. Services */}
+      <Section id="services">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle tone="cyan" eyebrow="Services" title="Your idea, all the way to a final product." description="Stuck on a college project or planning something new? Get help with the whole journey or a single step." />
+          <ButtonLink href="/services" variant="secondary">
+            See all services <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+        <div className="mt-10">
+          <JourneyTrack />
+        </div>
+        <div className="mt-12">
+          <ServiceTiles />
+        </div>
+      </Section>
+
       {/* 10. Learning paths */}
       <Section id="paths">
         <SectionTitle tone="emerald" eyebrow="Learning paths" title="A clear road from beginner to professional." />
@@ -361,6 +380,14 @@ export default function Home() {
         <SectionTitle tone="amber" eyebrow="Kits" title="A box of parts for every level." description="See exactly what goes in each kit, what it is for and what you can build with it." />
         <div className="mt-10">
           <KitCards />
+        </div>
+      </Section>
+
+      {/* 10c. Workshops */}
+      <Section id="workshops">
+        <SectionTitle tone="violet" eyebrow="Upcoming workshops" title="OHMSETU at your school or college." description="Hands-on sessions we are preparing now. Dates will be announced here." />
+        <div className="mt-10">
+          <WorkshopCards compact />
         </div>
       </Section>
 
