@@ -43,7 +43,7 @@ Legend: ✅ working · 🟡 partial (limits stated) · ⏳ planned, not built (l
 - ✅ `/services`: six services and the problem-to-solution journey (`src/data/services.ts`)
 - ✅ `/workshops`: upcoming school and college workshops (`src/data/workshops.ts`)
 - ⏳ Workshop dates: none are confirmed, so the page says "Dates to be announced". Add a confirmed `{ date, place }` to `sessions`
-- ⏳ Enquiries: set `whatsapp` or `email` in `src/data/contact.ts` to turn on the enquiry buttons. Until then the site says enquiries open soon
+- ✅ Enquiries by email: buttons on services and workshops, and the address in the footer (`src/data/contact.ts`; a `whatsapp` number there makes the buttons use WhatsApp instead)
 
 ## AI Mentor (built, switched off: shown as "Coming soon" to avoid API cost)
 - Turn on: set `NEXT_PUBLIC_AI_MENTOR_ENABLED=true` and `ANTHROPIC_API_KEY` in Vercel, then redeploy
